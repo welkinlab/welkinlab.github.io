@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,7 +7,7 @@
   <meta name="description" content="把百个散落代码目录理成一座原生资产库：基于 Tauri v2 + Rust 打造（5.9 MB），提供高密度三栏视图、废纸篓级安全瘦身、AI 业务用途解析与 GitHub 云端同步。" />
   <meta property="og:title" content="ProjTidy — Native macOS Code Project Asset Manager" />
   <meta property="og:description" content="Turn 100+ scattered local repos into one native workbench. Built with Tauri v2 & Rust in 5.9 MB with Trash-only cleanup, local-first AI summaries, and safe GitHub sync." />
-  <meta property="og:image" content="https://welkinlab.github.io/projtidy/assets/screenshots/workbench-dark.png" />
+  <meta property="og:image" content="https://welkinlab.github.io/projtidy/assets/screenshots/workbench-light.png" />
   <meta property="og:url" content="https://welkinlab.github.io/projtidy/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -53,12 +53,12 @@
 
       <div class="header-actions">
         <button id="lang-toggle" class="pill-ctrl-btn" type="button" aria-label="Switch to English">EN</button>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换到浅色模式">
-          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换到深色模式">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
           </svg>
         </button>
@@ -128,22 +128,7 @@
         </div>
 
         <div class="showcase-wrap">
-          <div class="segmented-control" role="tablist" aria-label="Workbench Views">
-            <button class="segment-btn" type="button" role="tab" aria-selected="true"
-                    data-shot-key="dark"
-                    data-shot-src="./assets/screenshots/workbench-dark.png"
-                    data-zh="深色三栏工作台" data-en="Dark Workbench">深色三栏工作台</button>
-            <button class="segment-btn" type="button" role="tab" aria-selected="false"
-                    data-shot-key="light"
-                    data-shot-src="./assets/screenshots/workbench-light.png"
-                    data-zh="浅色三栏工作台" data-en="Light Workbench">浅色三栏工作台</button>
-            <button class="segment-btn" type="button" role="tab" aria-selected="false"
-                    data-shot-key="sync"
-                    data-shot-src="./assets/screenshots/github-sync-dark.png"
-                    data-zh="GitHub 云端同步" data-en="GitHub Sync">GitHub 云端同步</button>
-          </div>
-
-          <div id="macos-stage" class="macos-stage" data-shot-tone="dark">
+          <div id="macos-stage" class="macos-stage">
             <div class="stage-glow" aria-hidden="true"></div>
             <div class="macos-window">
               <div class="macos-titlebar">
@@ -152,13 +137,15 @@
                   <span class="tl-amber"></span>
                   <span class="tl-green"></span>
                 </div>
-                <div id="window-caption" class="window-caption">ProjTidy — 三栏资产工作台 · 深色主题</div>
+                <div id="window-caption" class="window-caption"
+                     data-zh="ProjTidy — macOS 原生三栏代码资产工作台"
+                     data-en="ProjTidy — Native 3-Pane macOS Workbench">ProjTidy — macOS 原生三栏代码资产工作台</div>
                 <button id="inspect-btn" class="inspect-btn" type="button">
                   <span data-zh="点击放大检视 ⤢" data-en="Inspect Fullscreen ⤢">点击放大检视 ⤢</span>
                 </button>
               </div>
               <div id="macos-viewport" class="macos-viewport">
-                <img id="hero-shot-img" src="./assets/screenshots/workbench-dark.png" alt="ProjTidy macOS native workbench screenshot" width="5440" height="3360" />
+                <img id="hero-shot-img" src="./assets/screenshots/workbench-light.png" alt="ProjTidy macOS native 3-pane workbench" width="5440" height="3360" />
               </div>
             </div>
           </div>
@@ -695,7 +682,7 @@ cd projtidy && pnpm install && pnpm tauri dev</pre>
       <span id="lightbox-caption">ProjTidy</span>
       <button id="lightbox-close" class="lightbox-close" type="button" data-zh="关闭 (ESC)" data-en="Close (ESC)">关闭 (ESC)</button>
     </div>
-    <img id="lightbox-img" class="lightbox-img" src="./assets/screenshots/workbench-dark.png" alt="ProjTidy full screen preview" />
+    <img id="lightbox-img" class="lightbox-img" src="./assets/screenshots/workbench-light.png" alt="ProjTidy full screen preview" />
   </div>
 </body>
 </html>

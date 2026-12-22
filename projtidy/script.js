@@ -12,23 +12,7 @@
     en: "Turn 100+ scattered local repos into one native workbench. Built with Tauri v2 & Rust in 5.9 MB with Trash-only cleanup, local-first AI summaries, and safe GitHub sync.",
   };
 
-  const SHOT_CAPTIONS = {
-    dark: {
-      zh: "ProjTidy — 三栏资产工作台 · 深色主题",
-      en: "ProjTidy — 3-Pane Asset Workbench · Dark",
-    },
-    light: {
-      zh: "ProjTidy — 三栏资产工作台 · 浅色主题",
-      en: "ProjTidy — 3-Pane Asset Workbench · Light",
-    },
-    sync: {
-      zh: "ProjTidy — GitHub 云端同步与差异",
-      en: "ProjTidy — GitHub Cloud Sync & Diff",
-    },
-  };
-
   let currentLang = "zh";
-  let currentShotKey = "dark";
 
   function getSaved(key, fallback, allowed) {
     try {
@@ -73,48 +57,12 @@
     }
   }
 
-  function selectShot(key, options = {}) {
-    const { immediate = false } = options;
-    const tabs = document.querySelectorAll(".segment-btn[data-shot-key]");
-    const targetTab = Array.from(tabs).find((t) => t.getAttribute("data-shot-key") === key);
-    const img = document.getElementById("hero-shot-img");
-    const viewport = document.getElementById("macos-viewport");
-    const stage = document.getElementById("macos-stage");
-
-    if (!targetTab || !img || !viewport || !stage) return;
-    const src = targetTab.getAttribute("data-shot-src");
-    if (!src || key === currentShotKey) return;
-
-    currentShotKey = key;
-    tabs.forEach((item) => {
-      item.setAttribute("aria-selected", item === targetTab ? "true" : "false");
-    });
-    stage.setAttribute("data-shot-tone", key);
-    updateShotCaption();
-
-    if (immediate) {
-      img.setAttribute("src", src);
-      return;
-    }
-
-    viewport.classList.add("is-switching");
-    window.setTimeout(() => {
-      img.setAttribute("src", src);
-      const finishFade = () => viewport.classList.remove("is-switching");
-      if (img.complete) {
-        finishFade();
-      } else {
-        img.addEventListener("load", finishFade, { once: true });
-      }
-    }, 120);
-  }
-
-  function updateShotCaption() {
+  function syncLightboxCaption() {
     const captionEl = document.getElementById("window-caption");
     const lightboxCaption = document.getElementById("lightbox-caption");
-    const text = SHOT_CAPTIONS[currentShotKey]?.[currentLang] || SHOT_CAPTIONS.dark.zh;
-    if (captionEl) captionEl.textContent = text;
-    if (lightboxCaption) lightboxCaption.textContent = text;
+    if (captionEl && lightboxCaption) {
+      lightboxCaption.textContent = captionEl.textContent;
+    }
   }
 
   function applyLang(lang) {
@@ -143,9 +91,9 @@
       );
     }
 
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
     applyTheme(currentTheme);
-    updateShotCaption();
+    syncLightboxCaption();
     setSaved(LANG_KEY, lang);
   }
 
@@ -157,16 +105,6 @@
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  function initShotSwitcher() {
-    const tabs = document.querySelectorAll(".segment-btn[data-shot-key]");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const key = tab.getAttribute("data-shot-key");
-        if (key) selectShot(key);
-      });
-    });
   }
 
   function initLightbox() {
@@ -182,7 +120,7 @@
     function openLightbox() {
       lightboxImg.setAttribute("src", heroImg.getAttribute("src") || "");
       lightboxImg.setAttribute("alt", heroImg.getAttribute("alt") || "ProjTidy screenshot");
-      updateShotCaption();
+      syncLightboxCaption();
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -312,26 +250,17 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const savedTheme = getSaved(THEME_KEY, "dark", ["dark", "light"]);
+    const savedTheme = getSaved(THEME_KEY, "light", ["dark", "light"]);
     const savedLang = getSaved(LANG_KEY, "zh", ["zh", "en"]);
 
     applyTheme(savedTheme);
-    if (savedTheme === "light" && currentShotKey === "dark") {
-      selectShot("light", { immediate: true });
-    }
     applyLang(savedLang);
 
     const themeToggle = document.getElementById("theme-toggle");
     if (themeToggle) {
       themeToggle.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "dark";
-        const next = current === "dark" ? "light" : "dark";
-        applyTheme(next);
-        if (next === "light" && currentShotKey === "dark") {
-          selectShot("light");
-        } else if (next === "dark" && currentShotKey === "light") {
-          selectShot("dark");
-        }
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "dark" ? "light" : "dark");
       });
     }
 
@@ -343,7 +272,6 @@
     }
 
     initHeaderScroll();
-    initShotSwitcher();
     initLightbox();
     initTerminalTabs();
     initCopyButtons();
