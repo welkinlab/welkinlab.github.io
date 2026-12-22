@@ -1,71 +1,87 @@
 (() => {
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem('welkinlab-theme');
-  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  const initialTheme = savedTheme || (prefersLight ? 'light' : 'dark');
-  root.dataset.theme = initialTheme;
+  const LANG_KEY = 'welkinlab_lang';
 
-  const savedLang = localStorage.getItem('welkinlab-lang');
-  const initialLang = savedLang || (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
-  root.dataset.lang = initialLang;
+  function getInitialLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (_) {}
+    return 'zh';
+  }
 
   function applyLang(lang) {
-    root.dataset.lang = lang;
-    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    localStorage.setItem('welkinlab-lang', lang);
+    const isEn = lang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+    document.title = isEn
+      ? 'welkinlab — Wu Si · Product Manager & Indie Developer'
+      : 'welkinlab — 伍肆 · Product Manager & Indie Developer';
+
     document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
-      el.textContent = el.dataset[lang];
+      el.textContent = isEn ? el.dataset.en : el.dataset.zh;
     });
+
     const langBtn = document.getElementById('lang-toggle');
-    if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+    if (langBtn) {
+      langBtn.textContent = isEn ? '中文' : 'EN';
+      langBtn.setAttribute('aria-label', isEn ? '切换到中文' : 'Switch to English');
+    }
   }
 
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    localStorage.setItem('welkinlab-theme', theme);
-    const themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) themeBtn.textContent = theme === 'dark' ? '☀︎ Light' : '☾ Dark';
+  function applyFilter(filter) {
+    const pills = document.querySelectorAll('.filter-pill');
+    pills.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    const hero = document.getElementById('hero-featured');
+    const featuredGrid = document.getElementById('featured-grid');
+    const railItems = document.querySelectorAll('.rail-item');
+    const noteItems = document.querySelectorAll('.note-item');
+
+    const matches = (el) => {
+      if (filter === 'all') return true;
+      const cats = (el.dataset.categories || '').split(/\s+/).filter(Boolean);
+      return cats.includes(filter);
+    };
+
+    const heroVisible = hero ? matches(hero) : false;
+    if (hero) {
+      hero.hidden = !heroVisible;
+    }
+    if (featuredGrid) {
+      featuredGrid.classList.toggle('is-filtered', !heroVisible);
+    }
+
+    railItems.forEach((item) => {
+      item.hidden = !matches(item);
+    });
+
+    noteItems.forEach((item) => {
+      item.hidden = !matches(item);
+    });
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    applyLang(initialLang);
-    applyTheme(initialTheme);
+  document.addEventListener('DOMContentLoaded', () => {
+    let currentLang = getInitialLang();
+    applyLang(currentLang);
+    applyFilter('all');
 
-    document.getElementById('lang-toggle')?.addEventListener('click', () => {
-      applyLang(root.dataset.lang === 'zh' ? 'en' : 'zh');
-    });
-
-    document.getElementById('theme-toggle')?.addEventListener('click', () => {
-      applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
-
-    // Screenshot tabs
-    document.querySelectorAll('[data-shot-group]').forEach((group) => {
-      const img = group.querySelector('[data-shot-img]');
-      const tabs = group.querySelectorAll('[data-shot-src]');
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-          tab.setAttribute('aria-selected', 'true');
-          if (img) {
-            img.src = tab.dataset.shotSrc;
-            img.alt = tab.textContent.trim();
-          }
-        });
-      });
-    });
-
-    // Copy buttons
-    document.querySelectorAll('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
+    const langBtn = document.getElementById('lang-toggle');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'zh' ? 'en' : 'zh';
         try {
-          await navigator.clipboard.writeText(btn.dataset.copy);
-          const old = btn.textContent;
-          btn.textContent = root.dataset.lang === 'zh' ? '已复制 ✓' : 'Copied ✓';
-          setTimeout(() => (btn.textContent = old), 1600);
-        } catch {
-          // ignore
-        }
+          localStorage.setItem(LANG_KEY, currentLang);
+        } catch (_) {}
+        applyLang(currentLang);
+      });
+    }
+
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filter || 'all');
       });
     });
   });

@@ -1,222 +1,395 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WelkinLab — Product Manager &amp; Indie Developer</title>
-  <meta name="description" content="WelkinLab (伍肆) — Product Manager & Indie Developer building crisp, local-first macOS & AI developer tools with Rust, Tauri v2 & React. Creator of ProjTidy." />
-  <meta property="og:title" content="WelkinLab — Product Manager & Indie Developer" />
-  <meta property="og:description" content="Building crisp, local-first macOS & AI developer tools with Rust, Tauri v2 & React. Creator of ProjTidy." />
-  <meta property="og:image" content="https://welkinlab.github.io/assets/screenshots/workbench-dark.png" />
+  <title>welkinlab — 伍肆 · Product Manager &amp; Indie Developer</title>
+  <meta name="description" content="welkinlab (伍肆) — 产品经理 × 独立开发者，专注克制、本地优先的 macOS 原生与 AI 效率工具。代表作 ProjTidy。" />
+  <meta property="og:title" content="welkinlab — Product Manager &amp; Indie Developer" />
+  <meta property="og:description" content="Crafting crisp, local-first macOS &amp; AI developer instruments with Rust, Tauri v2 &amp; React. Creator of ProjTidy." />
+  <meta property="og:image" content="https://welkinlab.github.io/assets/projtidy-icon.png" />
   <meta property="og:url" content="https://welkinlab.github.io/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./assets/style.css" />
-  <script src="./assets/app.js"></script>
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css?v=3" />
+  <script src="./assets/app.js?v=3" defer></script>
 </head>
-<body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark">W</span>
-        <span>WelkinLab</span>
+<body id="top">
+  <!-- 1. 极简无框顶栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="welkinlab home">
+        <span>welkinlab</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link active" href="./" data-zh="工作室主页" data-en="Studio">工作室主页</a>
-        <a class="nav-link" href="./projtidy/" target="_blank" rel="noopener noreferrer" data-zh="ProjTidy 官网" data-en="ProjTidy">ProjTidy 官网</a>
-        <a class="nav-link" href="#philosophy" data-zh="产品理念" data-en="Principles">产品理念</a>
-        <a class="nav-link" href="#roadmap" data-zh="路线图" data-en="Roadmap">路线图</a>
-      </nav>
-      <div class="nav-controls">
-        <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Switch language">EN</button>
-        <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="Toggle theme">☀︎ Light</button>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#featured" data-zh="作品" data-en="Work">作品</a>
+          <a href="./projtidy/" target="_blank" rel="noopener noreferrer" data-zh="ProjTidy ↗" data-en="ProjTidy ↗">ProjTidy ↗</a>
+          <a href="#notes" data-zh="理念与笔记" data-en="Notes">理念与笔记</a>
+          <a href="#footer" data-zh="关于" data-en="About">关于</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch to English">EN</button>
+          <a class="lime-pill" href="https://github.com/welkinlab" target="_blank" rel="noopener noreferrer">
+            <span data-zh="GitHub ↗" data-en="GitHub ↗">GitHub ↗</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <span class="pill">
-            <span class="pill-dot"></span>
-            <span data-zh="产品经理 × 独立开发者" data-en="Product Manager × Indie Developer">产品经理 × 独立开发者</span>
-          </span>
-          <h1>
-            WelkinLab <span class="sub">/ 伍肆</span>
-          </h1>
-          <p class="hero-lead"
-             data-zh="以产品直觉定义边界，用 Rust、Tauri v2 与 React 亲手交付克制、顺手、注重细节与安全感的本地优先 macOS 与 AI 效率工具。"
-             data-en="Bridging product craft and systems code — designing and shipping crisp, local-first macOS & AI instruments with Rust, Tauri v2, and React.">
-            以产品直觉定义边界，用 Rust、Tauri v2 与 React 亲手交付克制、顺手、注重细节与安全感的本地优先 macOS 与 AI 效率工具。
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="./projtidy/" target="_blank" rel="noopener noreferrer" data-zh="探索代表作：ProjTidy →" data-en="Explore ProjTidy →">探索代表作：ProjTidy →</a>
-            <a class="btn btn-ghost" href="https://github.com/welkinlab" target="_blank" rel="noopener">GitHub @welkinlab</a>
-          </div>
-        </div>
-
-        <aside class="spec-panel reveal delay-1" aria-label="Studio Specs">
-          <div class="spec-head">
-            <span>STUDIO MANIFEST</span>
-            <span>EST. 2012</span>
-          </div>
-          <dl class="spec-list">
-            <div class="spec-row">
-              <dt>Role</dt>
-              <dd data-zh="产品经理 · 独立开发者" data-en="Product Manager · Indie Dev">产品经理 · 独立开发者</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Flagship</dt>
-              <dd><a href="./projtidy/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text)">ProjTidy v0.1.0</a> (5.9 MB DMG)</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Stack</dt>
-              <dd>Rust · Tauri v2 · React 19 · TypeScript</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Bias</dt>
-              <dd data-zh="原生轻快 · 废纸篓兜底 · 本地优先 AI" data-en="Native Speed · Trash-Safe · Local-First AI">原生轻快 · 废纸篓兜底 · 本地优先 AI</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Flagship Product Showcase -->
-    <section id="work">
+    <!-- 2. 分类胶囊筛选行 -->
+    <section class="filter-section" aria-label="Category filter">
       <div class="container">
-        <div class="sec-eyebrow">FEATURED INSTRUMENT · 01</div>
-        <h2 class="sec-title" data-zh="ProjTidy — macOS 原生代码项目资产管家" data-en="ProjTidy — Native macOS Code Project Workbench">ProjTidy — macOS 原生代码项目资产管家</h2>
-        <p class="sec-desc"
-           data-zh="把散落在硬盘各处的 100+ 历史代码目录整理成高密度视觉资产库：一键安全释放几十 GB 构建缓存、AI 解析项目真实业务功能，并内置 GitHub 云端同步工作台。"
-           data-en="Turn 100+ scattered local repositories into a calm visual asset library: safely reclaim gigabytes of build caches via macOS Trash, recall what forgotten projects do with AI, and sync with GitHub.">
-          把散落在硬盘各处的 100+ 历史代码目录整理成高密度视觉资产库：一键安全释放几十 GB 构建缓存、AI 解析项目真实业务功能，并内置 GitHub 云端同步工作台。
-        </p>
-
-        <div class="window-frame reveal delay-2" data-shot-group>
-          <div class="window-bar">
-            <span class="traffic"><i></i><i></i><i></i></span>
-            <div class="shot-tabs" role="tablist">
-              <button class="shot-tab" type="button" role="tab" aria-selected="true"
-                      data-shot-src="./assets/screenshots/workbench-dark.png"
-                      data-zh="深色资产库" data-en="Dark Workbench">深色资产库</button>
-              <button class="shot-tab" type="button" role="tab" aria-selected="false"
-                      data-shot-src="./assets/screenshots/workbench-light.png"
-                      data-zh="浅色资产库" data-en="Light Workbench">浅色资产库</button>
-              <button class="shot-tab" type="button" role="tab" aria-selected="false"
-                      data-shot-src="./assets/screenshots/github-sync-dark.png"
-                      data-zh="GitHub 云端同步" data-en="GitHub Sync">GitHub 云端同步</button>
-            </div>
-            <div class="btn-row" style="gap:8px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/welkinlab/projtidy/releases/latest" target="_blank" rel="noopener noreferrer" data-zh="下载 v0.1.0 DMG" data-en="Download v0.1.0">下载 v0.1.0 DMG</a>
-              <a class="btn btn-ghost btn-sm" href="./projtidy/" target="_blank" rel="noopener noreferrer" data-zh="产品详情 →" data-en="Full Details →">产品详情 →</a>
-            </div>
-          </div>
-          <div class="window-body">
-            <img data-shot-img src="./assets/screenshots/workbench-dark.png" alt="ProjTidy macOS Workbench" />
-          </div>
-        </div>
-
-        <div class="metrics">
-          <div class="metric">
-            <strong class="green">5.9 MB</strong>
-            <span data-zh="macOS ARM64 DMG 安装包体积" data-en="macOS Apple Silicon DMG size">macOS ARM64 DMG 安装包体积</span>
-          </div>
-          <div class="metric">
-            <strong class="blue">0 Files</strong>
-            <span data-zh="零侵入，绝不往项目目录写隐藏文件" data-en="Zero hidden files written inside repos">零侵入，绝不往项目目录写隐藏文件</span>
-          </div>
-          <div class="metric">
-            <strong>67 Tests</strong>
-            <span data-zh="Rust 安全与核心链路单元测试覆盖" data-en="Rust security & core unit tests">Rust 安全与核心链路单元测试覆盖</span>
-          </div>
-          <div class="metric">
-            <strong>MIT</strong>
-            <span data-zh="完全开源免费，支持 Ollama 离线 AI" data-en="Open source & 100% offline Ollama ready">完全开源免费，支持 Ollama 离线 AI</span>
-          </div>
+        <div class="filter-pills" role="group" aria-label="Filter items by topic">
+          <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true" data-zh="全部" data-en="All">全部</button>
+          <button class="filter-pill" type="button" data-filter="products" aria-pressed="false" data-zh="开源产品" data-en="Products">开源产品</button>
+          <button class="filter-pill" type="button" data-filter="notes" aria-pressed="false" data-zh="产品思考" data-en="Notes">产品思考</button>
+          <button class="filter-pill" type="button" data-filter="lab" aria-pressed="false" data-zh="实验室" data-en="Lab">实验室</button>
         </div>
       </div>
     </section>
 
-    <!-- Principles -->
-    <section id="philosophy">
+    <!-- 3. 非对称 12 栏编辑头条区 -->
+    <section id="featured" class="featured-section">
       <div class="container">
-        <div class="sec-eyebrow">PRODUCT CRAFT</div>
-        <h2 class="sec-title" data-zh="产品经理写代码，最在意的三件事" data-en="Three Principles Behind Every Tool I Ship">产品经理写代码，最在意的三件事</h2>
-        <div class="bento">
-          <article class="card span-4">
-            <span class="card-tag">01 · HIERARCHY</span>
-            <h3 data-zh="克制的信息层级" data-en="Deliberate Information Hierarchy">克制的信息层级</h3>
-            <p data-zh="把高频决策信息放在第一眼，把低频技术参数收纳进可展开抽屉。工具不是功能堆砌，而是替用户做减法。"
-               data-en="Surface high-frequency decisions immediately and tuck secondary telemetry into clean drawers. Good tools remove cognitive drag.">
-              把高频决策信息放在第一眼，把低频技术参数收纳进可展开抽屉。工具不是功能堆砌，而是替用户做减法。
+        <div id="featured-grid" class="featured-grid">
+          <!-- 左主栏：7 列 Flagship -->
+          <article id="hero-featured" class="hero-feature" data-categories="products">
+            <div class="eyebrow" data-zh="2026 · SHIPPED · v0.1.0 · MIT 开源" data-en="2026 · SHIPPED · v0.1.0 · MIT OPEN SOURCE">2026 · SHIPPED · v0.1.0 · MIT 开源</div>
+
+            <a class="hero-main-link" href="./projtidy/" target="_blank" rel="noopener noreferrer">
+              <div class="hero-icon-wrap">
+                <img src="./assets/projtidy-icon.png" alt="ProjTidy macOS app icon" width="120" height="120" />
+              </div>
+              <h1 class="hero-title"
+                  data-zh="ProjTidy：把散落的百个代码目录，理成一座 macOS 原生资产库"
+                  data-en="ProjTidy: Turn 100 scattered repos into one native macOS workbench">
+                ProjTidy：把散落的百个代码目录，理成一座 macOS 原生资产库
+              </h1>
+            </a>
+
+            <p class="hero-lead"
+               data-zh="基于 Tauri v2 + Rust 构建（5.9 MB），一键安全释放数十 GB 构建缓存、离线 AI 解析项目用途，并联动 GitHub 云端同步。"
+               data-en="Built native with Tauri v2 &amp; Rust (5.9 MB). Safely reclaim tens of GBs via macOS Trash, decode forgotten repos with local AI, and sync with GitHub.">
+              基于 Tauri v2 + Rust 构建（5.9 MB），一键安全释放数十 GB 构建缓存、离线 AI 解析项目用途，并联动 GitHub 云端同步。
             </p>
+
+            <div class="author-row">
+              <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="伍肆 (Wu Si)" width="28" height="28" />
+              <span class="author-name" data-zh="伍肆" data-en="Wu Si">伍肆</span>
+              <span class="author-role">Product Manager &amp; Indie Developer</span>
+            </div>
+
+            <div class="worth-checking">
+              <div class="worth-label" data-zh="WORTH CHECKING · 值得一看" data-en="WORTH CHECKING">WORTH CHECKING · 值得一看</div>
+              <div class="worth-grid">
+                <a class="worth-item" href="./projtidy/" target="_blank" rel="noopener noreferrer">
+                  <div class="worth-thumb" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="64" height="64" rx="16" fill="#131314"/>
+                      <rect x="13" y="16" width="38" height="32" rx="6" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+                      <path d="M13 24H51" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+                      <circle cx="19" cy="20" r="1.75" fill="#BEFC65"/>
+                      <circle cx="24.5" cy="20" r="1.75" fill="#66646D"/>
+                      <path d="M21 34L27 39.5L43 29.5" stroke="#BEFC65" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="worth-text" data-zh="打开 ProjTidy 独立官网 ↗" data-en="Explore ProjTidy product site ↗">打开 ProjTidy 独立官网 ↗</div>
+                </a>
+
+                <a class="worth-item" href="https://github.com/welkinlab/projtidy/releases/latest" target="_blank" rel="noopener noreferrer">
+                  <div class="worth-thumb" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="dmg-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#174549"/>
+                          <stop offset="1" stop-color="#0F2A2E"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="64" height="64" rx="16" fill="url(#dmg-grad)"/>
+                      <path d="M32 18V38" stroke="#7AE0C7" stroke-width="3.2" stroke-linecap="round"/>
+                      <path d="M24 31L32 39L40 31" stroke="#7AE0C7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M20 45H44" stroke="#BEFC65" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="worth-text" data-zh="下载 macOS v0.1.0 (5.9&nbsp;MB) ↗" data-en="Download macOS v0.1.0 (5.9&nbsp;MB) ↗">下载 macOS v0.1.0 (5.9&nbsp;MB) ↗</div>
+                </a>
+              </div>
+            </div>
           </article>
-          <article class="card span-4">
-            <span class="card-tag green">02 · SAFETY</span>
-            <h3 data-zh="不留后悔药的不做" data-en="Zero-Regret Safety Invariants">不留后悔药的不做</h3>
-            <p data-zh="面对开发者本地真实代码，永远坚持废纸篓可恢复、操作预演、密钥脱敏与只读扫描，绝不拿用户数据冒险。"
-               data-en="When touching real developer workspaces, safety is non-negotiable: macOS Trash over rm -rf, dry-run gates, and strict secret redaction.">
-              面对开发者本地真实代码，永远坚持废纸篓可恢复、操作预演、密钥脱敏与只读扫描，绝不拿用户数据冒险。
-            </p>
-          </article>
-          <article class="card span-4">
-            <span class="card-tag amber">03 · NATIVE</span>
-            <h3 data-zh="轻量与速度即尊重" data-en="Speed & Footprint as Respect">轻量与速度即尊重</h3>
-            <p data-zh="用 Rust + Tauri v2 替代动辄 200 MB 的 Electron 壳，让日常高频打开的小工具在几百毫秒内进入状态。"
-               data-en="Choosing Rust + Tauri v2 over bloated shells keeps installers under 6 MB and interactions crisp even across 100+ repositories.">
-              用 Rust + Tauri v2 替代动辄 200 MB 的 Electron 壳，让日常高频打开的小工具在几百毫秒内进入状态。
-            </p>
-          </article>
+
+          <!-- 右副栏：5 列 3 条极简细分割线精选列 -->
+          <div id="rail-list" class="rail-list">
+            <article class="rail-item" data-categories="notes lab">
+              <a class="rail-link" href="https://github.com/welkinlab" target="_blank" rel="noopener noreferrer">
+                <div class="eyebrow">ABOUT · EST. 2012</div>
+                <h2 class="rail-title"
+                    data-zh="产品经理 × 独立开发者：专注克制、本地优先的 macOS 与 AI 效率工具"
+                    data-en="Product Manager × Indie Dev: Crafting calm, local-first macOS &amp; AI tools">
+                  产品经理 × 独立开发者：专注克制、本地优先的 macOS 与 AI 效率工具
+                </h2>
+                <div class="author-row">
+                  <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="伍肆 (Wu Si)" width="26" height="26" />
+                  <span class="author-name" data-zh="伍肆" data-en="Wu Si">伍肆</span>
+                  <span class="author-role" data-zh="14 年 GitHub 老号" data-en="GitHub since 2012">14 年 GitHub 老号</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="rail-item" data-categories="products notes">
+              <a class="rail-link" href="./projtidy/#security" target="_blank" rel="noopener noreferrer">
+                <div class="eyebrow">SAFETY BY DESIGN · 67 RUST TESTS</div>
+                <h2 class="rail-title"
+                    data-zh="绝不 rm -rf，绝不往项目目录写隐藏文件：我给桌面工具定的三条安全红线"
+                    data-en="Never rm -rf, zero hidden repo files: Three safety invariants for desktop tools">
+                  绝不 rm -rf，绝不往项目目录写隐藏文件：我给桌面工具定的三条安全红线
+                </h2>
+                <div class="author-row">
+                  <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="伍肆 (Wu Si)" width="26" height="26" />
+                  <span class="author-name" data-zh="伍肆" data-en="Wu Si">伍肆</span>
+                  <span class="author-role" data-zh="架构笔记" data-en="Architecture Note">架构笔记</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="rail-item" data-categories="products lab">
+              <a class="rail-link" href="https://github.com/welkinlab/projtidy/discussions" target="_blank" rel="noopener noreferrer">
+                <div class="eyebrow">NEXT · v0.2.0 ROADMAP</div>
+                <h2 class="rail-title"
+                    data-zh="面向全球开源社区：中英 i18n 双语界面、双架构自动发版与 Homebrew Cask"
+                    data-en="Built for global OSS: EN/ZH i18n UI, Universal DMG CI &amp; Homebrew Cask">
+                  面向全球开源社区：中英 i18n 双语界面、双架构自动发版与 Homebrew Cask
+                </h2>
+                <div class="author-row">
+                  <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="伍肆 (Wu Si)" width="26" height="26" />
+                  <span class="author-name" data-zh="伍肆" data-en="Wu Si">伍肆</span>
+                  <span class="author-role" data-zh="路线图" data-en="Roadmap">路线图</span>
+                </div>
+              </a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Roadmap -->
-    <section id="roadmap">
-      <div class="container">
-        <div class="sec-eyebrow">ROADMAP</div>
-        <h2 class="sec-title" data-zh="持续构建中的工具矩阵" data-en="What's Shipped & What's Next">持续构建中的工具矩阵</h2>
-        <div class="roadmap">
-          <article class="card">
-            <span class="card-tag green">SHIPPED · NOW</span>
-            <h3>ProjTidy v0.1.0</h3>
-            <p data-zh="开源公开发布，包含 macOS ARM64 DMG 安装包、三栏项目资产库、AI 业务解析、废纸篓瘦身与 GitHub 同步。"
-               data-en="First public MIT release with 5.9 MB Apple Silicon DMG, 3-pane asset workbench, AI purpose summaries, safe slimming, and GitHub sync.">
-              开源公开发布，包含 macOS ARM64 DMG 安装包、三栏项目资产库、AI 业务解析、废纸篓瘦身与 GitHub 同步。
-            </p>
+    <!-- 4. 中部居中单栏列表区 -->
+    <section id="notes" class="notes-section">
+      <div class="notes-container">
+        <div class="notes-header">
+          <h2 class="notes-heading" data-zh="更多动态与想法" data-en="More work &amp; notes">更多动态与想法</h2>
+        </div>
+
+        <div id="notes-list" class="notes-list">
+          <article class="note-item" data-categories="products">
+            <a class="note-link" href="https://github.com/welkinlab/projtidy" target="_blank" rel="noopener noreferrer">
+              <div class="note-body">
+                <div class="eyebrow">
+                  <span class="cat-badge" data-zh="开源产品" data-en="Products">开源产品</span>
+                  <span>·</span>
+                  <span>RUST &amp; TAURI v2</span>
+                </div>
+                <h3 class="note-title"
+                    data-zh="ProjTidy 开源仓库与 67 项 Rust 单测实践"
+                    data-en="ProjTidy OSS repository &amp; 67 Rust safety unit tests">
+                  ProjTidy 开源仓库与 67 项 Rust 单测实践
+                </h3>
+                <div class="author-row">
+                  <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="伍肆 (Wu Si)" width="26" height="26" />
+                  <span class="author-name" data-zh="伍肆" data-en="Wu Si">伍肆</span>
+                  <span class="author-role" data-zh="MIT 开源源码 ↗" data-en="MIT Source ↗">MIT 开源源码 ↗</span>
+                </div>
+              </div>
+              <div class="note-thumb" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="note-g1" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#112536"/>
+                      <stop offset="1" stop-color="#0B1620"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="80" height="80" rx="16" fill="url(#note-g1)"/>
+                  <path d="M29 31L20 40L29 49" stroke="#7CE0C3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M51 31L60 40L51 49" stroke="#7CE0C3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M44 26L36 54" stroke="#BEFC65" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </a>
           </article>
-          <article class="card">
-            <span class="card-tag">NEXT · v0.2</span>
-            <h3 data-zh="中英文 UI 与双架构发版" data-en="Full EN/ZH i18n & Universal Builds">中英文 UI 与双架构发版</h3>
-            <p data-zh="补齐完整英文界面切换、GitHub Actions 自动构建 ARM64 + Intel 安装包以及 Homebrew Cask 一键安装支持。"
-               data-en="Complete English/Chinese UI toggle, automated ARM64 + Intel DMG CI releases, and Homebrew Cask distribution.">
-              补齐完整英文界面切换、GitHub Actions 自动构建 ARM64 + Intel 安装包以及 Homebrew Cask 一键安装支持。
-            </p>
+
+          <article class="note-item" data-categories="notes">
+            <a class="note-link" href="./projtidy/#features" target="_blank" rel="noopener noreferrer">
+              <div class="note-body">
+                <div class="eyebrow">
+                  <span class="cat-badge" data-zh="产品思考" data-en="Notes">产品思考</span>
+                  <span>·</span>
+                  <span>5.9 MB DMG</span>
+                </div>
+                <h3 class="note-title"
+                    data-zh="为什么我用 Tauri v2 + Rust 替代 Electron 做 5.9 MB 桌面工作台"
+                    data-en="Why I chose Tauri v2 &amp; Rust over Electron for a 5.9 MB workbench">
+                  为什么我用 Tauri v2 + Rust 替代 Electron 做 5.9 MB 桌面工作台
+                </h3>
+                <div class="author-row">
+                  <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="伍肆 (Wu Si)" width="26" height="26" />
+                  <span class="author-name" data-zh="伍肆" data-en="Wu Si">伍肆</span>
+                  <span class="author-role" data-zh="功能与性能拆解 ↗" data-en="Feature Breakdown ↗">功能与性能拆解 ↗</span>
+                </div>
+              </div>
+              <div class="note-thumb" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="80" height="80" rx="16" fill="#E6E7EB"/>
+                  <rect x="14" y="18" width="52" height="44" rx="10" fill="#FFFFFF"/>
+                  <path d="M22 49L33 38L42 44L57 28" stroke="#131314" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="57" cy="28" r="4" fill="#BEFC65" stroke="#131314" stroke-width="2"/>
+                </svg>
+              </div>
+            </a>
           </article>
-          <article class="card">
-            <span class="card-tag amber">EXPLORING</span>
-            <h3 data-zh="更多本地优先 AI 工具" data-en="More Local-First Instruments">更多本地优先 AI 工具</h3>
-            <p data-zh="围绕独立开发者与产品经理的真实日常痛点，持续打磨小而美、开箱即用的开源 macOS 桌面与 CLI 工具。"
-               data-en="Continuing to craft focused, open-source macOS & CLI utilities solving real workflows for product builders and indie developers.">
-              围绕独立开发者与产品经理的真实日常痛点，持续打磨小而美、开箱即用的开源 macOS 桌面与 CLI 工具。
-            </p>
+
+          <article class="note-item" data-categories="lab">
+            <a class="note-link" href="https://github.com/welkinlab" target="_blank" rel="noopener noreferrer">
+              <div class="note-body">
+                <div class="eyebrow">
+                  <span class="cat-badge" data-zh="实验室" data-en="Lab">实验室</span>
+                  <span>·</span>
+                  <span>LOCAL-FIRST AI</span>
+                </div>
+                <h3 class="note-title"
+                    data-zh="本地优先 AI 工具矩阵：用 Ollama 与脱敏上下文理解真实项目"
+                    data-en="Local-first AI toolkit: Understanding real repos with Ollama &amp; redacted context">
+                  本地优先 AI 工具矩阵：用 Ollama 与脱敏上下文理解真实项目
+                </h3>
+                <div class="author-row">
+                  <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="伍肆 (Wu Si)" width="26" height="26" />
+                  <span class="author-name" data-zh="伍肆" data-en="Wu Si">伍肆</span>
+                  <span class="author-role" data-zh="实验与探索 ↗" data-en="Lab Explorations ↗">实验与探索 ↗</span>
+                </div>
+              </div>
+              <div class="note-thumb" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="80" height="80" rx="16" fill="#131314"/>
+                  <circle cx="40" cy="40" r="17" stroke="#2E2E33" stroke-width="2"/>
+                  <circle cx="40" cy="23" r="3.5" fill="#BEFC65"/>
+                  <circle cx="25" cy="49" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="55" cy="49" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="40" cy="40" r="4.5" fill="#BEFC65"/>
+                  <path d="M40 26.5V35.5M28 47L36 42.5M52 47L44 42.5" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </a>
           </article>
+        </div>
+
+        <div class="notes-more-wrap">
+          <a class="outline-pill-btn" href="https://github.com/welkinlab" target="_blank" rel="noopener noreferrer"
+             data-zh="前往 GitHub 查看全部开源动态 ↗"
+             data-en="View all open-source activity on GitHub ↗">
+            前往 GitHub 查看全部开源动态 ↗
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container foot-inner">
-      <span>© 2026 WelkinLab (伍肆) · Built with pure HTML/CSS &amp; care.</span>
-      <div class="foot-links">
-        <a href="./projtidy/" target="_blank" rel="noopener noreferrer">ProjTidy</a>
-        <a href="https://github.com/welkinlab" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/welkinlab/projtidy/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/welkinlab/projtidy/discussions" target="_blank" rel="noopener">Discussions</a>
+  <!-- 5. 标志性全宽暗黑圆角巨型收束卡 Footer -->
+  <footer id="footer" class="footer-wrap">
+    <div class="dark-footer">
+      <!-- 背景暗黑立体玻璃斜瓣柔光装饰 -->
+      <svg class="footer-sculpture" viewBox="0 0 760 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="petal-a" x1="120" y1="60" x2="360" y2="490" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#27272B" stop-opacity="0.72"/>
+            <stop offset="0.45" stop-color="#141416" stop-opacity="0.92"/>
+            <stop offset="1" stop-color="#0B0B0C" stop-opacity="0.98"/>
+          </linearGradient>
+          <linearGradient id="petal-b" x1="250" y1="90" x2="540" y2="500" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#323238" stop-opacity="0.65"/>
+            <stop offset="0.5" stop-color="#151518" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#0B0B0C" stop-opacity="0.98"/>
+          </linearGradient>
+          <linearGradient id="petal-rim" x1="100" y1="60" x2="340" y2="420" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFFFFF" stop-opacity="0.22"/>
+            <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.04"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M55 520C35 330 85 110 190 92C285 76 345 270 315 520H55Z" fill="url(#petal-a)" stroke="url(#petal-rim)" stroke-width="1.5"/>
+        <path d="M180 520C185 305 265 105 375 122C475 138 505 320 445 520H180Z" fill="url(#petal-b)" stroke="url(#petal-rim)" stroke-width="1.5"/>
+        <path d="M310 520C355 340 465 190 570 228C655 258 655 395 570 520H310Z" fill="url(#petal-a)" stroke="url(#petal-rim)" stroke-width="1.5"/>
+      </svg>
+
+      <div class="footer-top-cta">
+        <div class="footer-eyebrow" data-zh="Local-first macOS &amp; AI tools" data-en="Local-first macOS &amp; AI tools">Local-first macOS &amp; AI tools</div>
+        <h2 class="footer-heading" data-zh="一起做点好用的小工具" data-en="Build something crisp">一起做点好用的小工具</h2>
+        <a class="lime-pill lime-pill-lg" href="https://github.com/welkinlab/projtidy/discussions" target="_blank" rel="noopener noreferrer"
+           data-zh="GitHub Discussions ↗" data-en="GitHub Discussions ↗">
+          GitHub Discussions ↗
+        </a>
+      </div>
+
+      <div class="footer-info-grid">
+        <p class="footer-manifesto"
+           data-zh="产品经理的克制取舍，独立开发者的原生工程实现。专注本地优先、无冗余噪音的 macOS 桌面与 AI 效率工具。"
+           data-en="Product restraint meets native engineering. Crafting local-first, noise-free macOS desktop instruments &amp; AI developer tools.">
+          产品经理的克制取舍，独立开发者的原生工程实现。专注本地优先、无冗余噪音的 macOS 桌面与 AI 效率工具。
+        </p>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <div class="footer-col-label">
+              <span>(1.0)</span>
+              <span data-zh="作品" data-en="Work">作品</span>
+            </div>
+            <ul class="footer-col-list">
+              <li><a href="./projtidy/" target="_blank" rel="noopener noreferrer" data-zh="ProjTidy 官网 ↗" data-en="ProjTidy Site ↗">ProjTidy 官网 ↗</a></li>
+              <li><a href="https://github.com/welkinlab/projtidy/releases" target="_blank" rel="noopener noreferrer">v0.1.0 Releases ↗</a></li>
+              <li><a href="https://github.com/welkinlab/projtidy" target="_blank" rel="noopener noreferrer" data-zh="GitHub 源码 ↗" data-en="Source Code ↗">GitHub 源码 ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-label">
+              <span>(2.0)</span>
+              <span data-zh="关注" data-en="Connect">关注</span>
+            </div>
+            <ul class="footer-col-list">
+              <li><a href="https://github.com/welkinlab" target="_blank" rel="noopener noreferrer">GitHub @welkinlab ↗</a></li>
+              <li><a href="https://github.com/welkinlab/projtidy/discussions" target="_blank" rel="noopener noreferrer">Discussions ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-label">
+              <span>(3.0)</span>
+              <span data-zh="技术栈" data-en="Stack">技术栈</span>
+            </div>
+            <ul class="footer-col-list footer-col-muted">
+              <li>Rust · Tauri v2</li>
+              <li>React 19 · TypeScript</li>
+              <li>macOS · Local AI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最底部超巨型通栏小写字标 welkinlab -->
+      <div class="footer-wordmark-stage">
+        <svg class="footer-giant-wordmark" viewBox="0 0 1200 205" preserveAspectRatio="xMidYMax meet" role="img" aria-label="welkinlab">
+          <text x="600" y="186" text-anchor="middle" fill="#FFFFFF"
+                font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif"
+                font-weight="700" font-size="276" letter-spacing="-13">welkinlab</text>
+        </svg>
+        <div class="footer-legal">
+          <span data-zh="© 2026 WelkinLab · 伍肆" data-en="© 2026 WelkinLab · Wu Si">© 2026 WelkinLab · 伍肆</span>
+          <span>MIT Open Source</span>
+        </div>
       </div>
     </div>
   </footer>
