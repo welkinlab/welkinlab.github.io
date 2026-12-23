@@ -13,11 +13,15 @@
     const isEn = lang === 'en';
     document.documentElement.lang = isEn ? 'en' : 'zh-CN';
     document.title = isEn
-      ? 'welkinlab — Wu Si · Product Manager & Indie Developer'
-      : 'welkinlab — 伍肆 · Product Manager & Indie Developer';
+      ? 'welkinlab — Yucheng · Product Manager & Indie Developer'
+      : 'welkinlab — 予成 · Product Manager & Indie Developer';
 
     document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
       el.textContent = isEn ? el.dataset.en : el.dataset.zh;
+    });
+
+    document.querySelectorAll('[data-zh-label][data-en-label]').forEach((el) => {
+      el.setAttribute('aria-label', isEn ? el.dataset.enLabel : el.dataset.zhLabel);
     });
 
     const langBtn = document.getElementById('lang-toggle');
@@ -35,28 +39,12 @@
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    const hero = document.getElementById('hero-featured');
-    const featuredGrid = document.getElementById('featured-grid');
-    const railItems = document.querySelectorAll('.rail-item');
     const noteItems = document.querySelectorAll('.note-item');
-
     const matches = (el) => {
       if (filter === 'all') return true;
       const cats = (el.dataset.categories || '').split(/\s+/).filter(Boolean);
       return cats.includes(filter);
     };
-
-    const heroVisible = hero ? matches(hero) : false;
-    if (hero) {
-      hero.hidden = !heroVisible;
-    }
-    if (featuredGrid) {
-      featuredGrid.classList.toggle('is-filtered', !heroVisible);
-    }
-
-    railItems.forEach((item) => {
-      item.hidden = !matches(item);
-    });
 
     noteItems.forEach((item) => {
       item.hidden = !matches(item);
@@ -84,5 +72,271 @@
         applyFilter(btn.dataset.filter || 'all');
       });
     });
+
+    initFullPageScroll();
   });
+
+  function initFullPageScroll() {
+    const screens = Array.from(document.querySelectorAll('.snap-screen'));
+    const dotsNav = document.querySelector('.page-dots');
+    const dots = Array.from(document.querySelectorAll('.page-dot'));
+    if (!screens.length) return;
+
+    const desktopMQ = window.matchMedia('(min-width: 861px)');
+    const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let activeIndex = 0;
+    let isAnimating = false;
+    let animFrameId = null;
+    let animEndTime = 0;
+    let lastWheelTime = 0;
+    let prevAbsDelta = 0;
+    let inertiaLocked = false;
+    let lockedDir = 0;
+
+    function getScreenTop(screen) {
+      return Math.round(screen.getBoundingClientRect().top + window.scrollY);
+    }
+
+    function computeActiveIndex() {
+      const midY = window.scrollY + window.innerHeight * 0.45;
+      let best = 0;
+      for (let i = 0; i < screens.length; i += 1) {
+        if (getScreenTop(screens[i]) <= midY) {
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    function updateIndicators(index) {
+      activeIndex = index;
+      dots.forEach((dot, i) => {
+        const isCurrent = i === index;
+        dot.classList.toggle('is-active', isCurrent);
+        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+      });
+      if (dotsNav) {
+        const activeScreen = screens[index];
+        dotsNav.classList.toggle('is-on-dark', activeScreen && activeScreen.id === 'footer');
+      }
+    }
+
+    function easeInOutQuart(t) {
+      return t < 0.5
+        ? 8 * t * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    }
+
+    function goToScreen(targetIndex, { instant = false } = {}) {
+      const clamped = Math.max(0, Math.min(screens.length - 1, targetIndex));
+      const targetEl = screens[clamped];
+      if (!targetEl) return;
+
+      const targetY = getScreenTop(targetEl);
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+
+      updateIndicators(clamped);
+
+      if (Math.abs(distance) < 2) {
+        return;
+      }
+
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+
+      if (instant || reducedMotionMQ.matches) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      const root = document.documentElement;
+      root.classList.add('is-snapping');
+      isAnimating = true;
+
+      const duration = 640;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeInOutQuart(progress);
+        window.scrollTo(0, Math.round(startY + distance * eased));
+
+        if (progress < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          animFrameId = null;
+          window.scrollTo(0, targetY);
+          isAnimating = false;
+          animEndTime = performance.now();
+          requestAnimationFrame(() => {
+            root.classList.remove('is-snapping');
+          });
+        }
+      }
+
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    function canScrollInside(screen, dir) {
+      const vh = window.innerHeight;
+      if (screen.scrollHeight <= vh + 8) return false;
+      const rect = screen.getBoundingClientRect();
+      if (dir > 0 && rect.bottom > vh + 4) return true;
+      if (dir < 0 && rect.top < -4) return true;
+      return false;
+    }
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (!desktopMQ.matches || reducedMotionMQ.matches) return;
+        if (e.ctrlKey || e.metaKey) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 32;
+        else if (e.deltaMode === 2) dy *= window.innerHeight;
+
+        const absDy = Math.abs(dy);
+        if (absDy < 4) return;
+
+        const dir = dy > 0 ? 1 : -1;
+        const now = performance.now();
+        const gap = now - lastWheelTime;
+        lastWheelTime = now;
+
+        if (isAnimating) {
+          e.preventDefault();
+          prevAbsDelta = absDy;
+          return;
+        }
+
+        // 过滤 macOS 触控板惯性尾流，防止一次滑动连跳两屏
+        if (inertiaLocked) {
+          const isNewDeliberateFlick =
+            gap > 140 ||
+            (now - animEndTime > 120 && (dir !== lockedDir || absDy > prevAbsDelta * 1.45 + 10));
+
+          if (!isNewDeliberateFlick) {
+            e.preventDefault();
+            prevAbsDelta = absDy;
+            return;
+          }
+          inertiaLocked = false;
+        }
+
+        const currentIdx = computeActiveIndex();
+        const currentScreen = screens[currentIdx];
+
+        if (canScrollInside(currentScreen, dir)) {
+          prevAbsDelta = absDy;
+          return;
+        }
+
+        const nextIdx = currentIdx + dir;
+        if (nextIdx < 0 || nextIdx >= screens.length) {
+          prevAbsDelta = absDy;
+          return;
+        }
+
+        e.preventDefault();
+        inertiaLocked = true;
+        lockedDir = dir;
+        prevAbsDelta = absDy;
+        goToScreen(nextIdx);
+      },
+      { passive: false }
+    );
+
+    window.addEventListener('keydown', (e) => {
+      if (!desktopMQ.matches) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+          (document.activeElement && document.activeElement.isContentEditable)) {
+        return;
+      }
+
+      let target = null;
+      const currentIdx = computeActiveIndex();
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        if (!canScrollInside(screens[currentIdx], 1)) target = currentIdx + 1;
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        if (!canScrollInside(screens[currentIdx], -1)) target = currentIdx - 1;
+      } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
+        const dir = e.shiftKey ? -1 : 1;
+        if (!canScrollInside(screens[currentIdx], dir)) target = currentIdx + dir;
+      } else if (e.key === 'Home') {
+        target = 0;
+      } else if (e.key === 'End') {
+        target = screens.length - 1;
+      }
+
+      if (target !== null && target >= 0 && target < screens.length && target !== currentIdx) {
+        e.preventDefault();
+        goToScreen(target);
+      }
+    });
+
+    // 右侧分屏圆点点击跳转
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.screenTarget);
+        if (!Number.isNaN(idx)) {
+          goToScreen(idx);
+        }
+      });
+    });
+
+    // 顶部导航锚点跳转走同一套分屏平滑动画
+    const hashToIndex = {
+      '#top': 0,
+      '#featured': 0,
+      '#notes': 1,
+      '#footer': 2,
+    };
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      const hash = link.getAttribute('href');
+      if (hash && Object.prototype.hasOwnProperty.call(hashToIndex, hash)) {
+        link.addEventListener('click', (e) => {
+          if (!desktopMQ.matches) return;
+          e.preventDefault();
+          goToScreen(hashToIndex[hash]);
+          if (history.replaceState) {
+            history.replaceState(null, '', hash === '#top' ? window.location.pathname : hash);
+          }
+        });
+      }
+    });
+
+    let scrollTicking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (isAnimating || scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          updateIndicators(computeActiveIndex());
+          scrollTicking = false;
+        });
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('resize', () => {
+      if (!isAnimating) {
+        updateIndicators(computeActiveIndex());
+      }
+    });
+
+    updateIndicators(computeActiveIndex());
+  }
 })();

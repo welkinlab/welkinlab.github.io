@@ -24,6 +24,17 @@ html {
   background-color: var(--bg);
 }
 
+html.is-snapping {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
@@ -62,10 +73,111 @@ button {
    1. 极简无框顶栏
    -------------------------------------------------------------------------- */
 .site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
   height: 84px;
   display: flex;
   align-items: center;
   background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   全屏分页容器 (.snap-screen)
+   -------------------------------------------------------------------------- */
+.snap-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.snap-screen-hero {
+  padding-top: 84px;
+  padding-bottom: clamp(16px, 2.8vh, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* 右侧极简分屏指示器 */
+.page-dots {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.page-dot {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 5px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.page-dot-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, color 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.page-dot:hover .page-dot-label,
+.page-dot:focus-visible .page-dot-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.page-dot-pill {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(19, 19, 20, 0.22);
+  transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.22s ease,
+              transform 0.18s ease;
+}
+
+.page-dot:hover .page-dot-pill {
+  background-color: rgba(19, 19, 20, 0.55);
+}
+
+.page-dot.is-active .page-dot-pill {
+  height: 24px;
+  background-color: var(--ink);
+}
+
+.page-dots.is-on-dark .page-dot-pill {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.page-dots.is-on-dark .page-dot:hover .page-dot-pill {
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.page-dots.is-on-dark .page-dot.is-active .page-dot-pill {
+  background-color: var(--lime);
+}
+
+.page-dots.is-on-dark .page-dot-label {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .header-inner {
@@ -162,70 +274,372 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   2. 分类胶囊筛选行
+   2. 首屏左右布局：左侧个人档案 + 右侧项目作品（预留 2 行）
    -------------------------------------------------------------------------- */
-.filter-section {
-  padding-top: 28px;
-  padding-bottom: 36px;
+.featured-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: clamp(14px, 2.4vh, 36px) 0;
 }
 
-.filter-pills {
+.hero-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr);
+  gap: clamp(44px, 6vw, 96px);
+  align-items: center;
+}
+
+/* 左侧：头像、姓名、个人简介 */
+.profile-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.profile-avatar-wrap {
+  width: clamp(116px, 13.5vh, 136px);
+  height: clamp(116px, 13.5vh, 136px);
+  margin-bottom: clamp(16px, 2.2vh, 24px);
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 14px 32px rgba(19, 19, 20, 0.09), 0 0 0 1px rgba(19, 19, 20, 0.08);
+}
+
+.profile-identity {
+  margin-bottom: clamp(16px, 2.4vh, 24px);
+}
+
+.profile-identity .eyebrow {
+  margin-bottom: 10px;
+}
+
+.profile-name {
+  margin: 0 0 8px;
+  font-size: clamp(2.4rem, 3.8vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.profile-role {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: -0.01em;
+}
+
+.profile-bio {
+  margin: 0 0 clamp(18px, 2.4vh, 26px);
+  max-width: 36ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.profile-links {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 340px;
+  border-top: 1px solid var(--rule);
+}
+
+.profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+a.profile-link:hover {
+  transform: translateX(3px);
+  border-bottom-color: var(--rule-btn);
+}
+
+.profile-link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.profile-link-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.88;
+  transition: opacity 0.16s ease;
+}
+
+.profile-link-icon-wide {
+  width: 19px;
+  height: 19px;
+  margin-left: -1px;
+  margin-right: -1px;
+}
+
+a.profile-link:hover .profile-link-icon {
+  opacity: 1;
+}
+
+.profile-link-name {
+  color: var(--ink);
+}
+
+.profile-link-handle {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-3);
+  transition: color 0.16s ease;
+}
+
+a.profile-link:hover .profile-link-handle {
+  color: var(--ink);
+}
+
+.profile-link.is-reserved {
+  cursor: default;
+}
+
+.profile-link.is-reserved .profile-link-icon {
+  opacity: 0.36;
+}
+
+.profile-link.is-reserved .profile-link-name {
+  color: var(--ink-2);
+}
+
+.profile-link.is-reserved .profile-link-handle {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* 右侧：项目作品（预留 2 行） */
+.projects-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.projects-heading {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.projects-count {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: clamp(18px, 2.6vh, 30px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-icon-link {
+  display: block;
+}
+
+.project-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.project-icon-link:hover .project-icon {
+  transform: translateY(-2px);
+}
+
+.project-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(19, 19, 20, 0.1));
+}
+
+.project-icon-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--rule-btn);
+  background-color: rgba(19, 19, 20, 0.02);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.project-body {
+  min-width: 0;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.project-index {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.project-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background-color: var(--pill-active);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.project-badge-muted {
+  background-color: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-3);
+}
+
+.project-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 1.85vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.project-title a {
+  transition: opacity 0.16s ease;
+}
+
+.project-title a:hover {
+  opacity: 0.72;
+}
+
+.project-title-muted {
+  color: var(--ink-2);
+}
+
+.project-desc {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+.project-desc:has(+ .project-highlights) {
+  margin-bottom: 10px;
+}
+
+.project-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.project-highlight-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.72);
+  color: #3D3C42;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.project-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-}
-
-.filter-pill {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  border-radius: 999px;
-  padding: 9px 18px;
-  font-size: 14px;
+  gap: 10px 18px;
+  font-size: 13.5px;
   font-weight: 500;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.filter-pill:hover {
-  background-color: var(--pill-hover);
+.project-action-primary {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background-color: var(--lime);
   color: var(--ink);
+  transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
-.filter-pill.is-active {
-  background-color: var(--pill-active);
+.project-action-primary:hover {
+  background-color: var(--lime-hover);
+  transform: translateY(-1px);
+}
+
+.project-action-link {
   color: var(--ink);
+  transition: opacity 0.16s ease;
 }
 
-/* --------------------------------------------------------------------------
-   3. 非对称 12 栏编辑头条区
-   -------------------------------------------------------------------------- */
-.featured-section {
-  padding-bottom: 24px;
+.project-action-link:hover {
+  opacity: 0.6;
 }
 
-.featured-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 80px;
-  align-items: start;
+.project-row-slot {
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
 }
 
-.featured-grid.is-filtered {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+.project-row-slot:hover {
+  opacity: 1;
 }
 
-.featured-grid.is-filtered .rail-list {
-  max-width: 720px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.hero-feature[hidden],
-.rail-item[hidden],
 .note-item[hidden] {
   display: none;
 }
@@ -239,55 +653,6 @@ button {
   color: var(--ink-3);
   letter-spacing: 0.01em;
   margin-bottom: 16px;
-}
-
-.hero-feature .eyebrow {
-  margin-bottom: 34px;
-}
-
-.hero-main-link {
-  display: block;
-}
-
-.hero-icon-wrap {
-  width: 120px;
-  height: 120px;
-  margin-bottom: 28px;
-  transition: transform 0.22s ease;
-}
-
-.hero-main-link:hover .hero-icon-wrap {
-  transform: translateY(-2px);
-}
-
-.hero-icon-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 28px rgba(19, 19, 20, 0.11));
-}
-
-.hero-title {
-  margin: 0 0 20px;
-  font-size: clamp(2.25rem, 4.1vw, 3.55rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-  transition: opacity 0.18s ease;
-}
-
-.hero-main-link:hover .hero-title {
-  opacity: 0.78;
-}
-
-.hero-lead {
-  margin: 0 0 26px;
-  max-width: 58ch;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--ink-2);
 }
 
 .author-row {
@@ -315,114 +680,61 @@ button {
   color: var(--ink-3);
 }
 
-.worth-checking {
-  margin-top: 48px;
-}
-
-.worth-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: 18px;
-}
-
-.worth-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.worth-item {
+/* --------------------------------------------------------------------------
+   3. 分类胶囊筛选（用于第二屏 #notes 头部）
+   -------------------------------------------------------------------------- */
+.filter-pills {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  transition: transform 0.18s ease;
+  gap: 6px;
 }
 
-.worth-item:hover {
-  transform: translateX(3px);
-}
-
-.worth-thumb {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(19, 19, 20, 0.06);
-}
-
-.worth-thumb svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.worth-text {
-  font-size: 15px;
+.filter-pill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.filter-pill:hover {
+  background-color: var(--pill-hover);
   color: var(--ink);
 }
 
-/* 右副栏：3 条极简细分割线精选列 */
-.rail-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.rail-item {
-  border-bottom: 1px solid var(--rule);
-}
-
-.rail-item:last-child {
-  border-bottom: 0;
-}
-
-.rail-link {
-  display: block;
-  padding: 28px 0;
-  transition: transform 0.18s ease;
-}
-
-.rail-item:first-child .rail-link {
-  padding-top: 0;
-}
-
-.rail-link:hover {
-  transform: translateX(4px);
-}
-
-.rail-title {
-  margin: 0 0 18px;
-  font-size: clamp(1.32rem, 1.8vw, 1.56rem);
-  font-weight: 500;
-  line-height: 1.24;
-  letter-spacing: -0.025em;
+.filter-pill.is-active {
+  background-color: var(--pill-active);
   color: var(--ink);
-  transition: opacity 0.18s ease;
-}
-
-.rail-link:hover .rail-title {
-  opacity: 0.78;
 }
 
 /* --------------------------------------------------------------------------
    4. 中部居中单栏列表区 (#notes)
    -------------------------------------------------------------------------- */
 .notes-section {
-  padding: 0 32px;
+  padding: clamp(40px, 6vh, 72px) 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .notes-container {
+  width: 100%;
   max-width: 720px;
-  margin: 112px auto 120px;
+  margin: 0 auto;
 }
 
 .notes-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--rule);
 }
@@ -521,11 +833,17 @@ button {
    5. 标志性全宽暗黑圆角巨型收束卡 Footer
    -------------------------------------------------------------------------- */
 .footer-wrap {
-  padding: 0 24px 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 .dark-footer {
   position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background-color: var(--dark-card);
   color: #FFFFFF;
   border-radius: 28px;
@@ -546,7 +864,7 @@ button {
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: 104px 32px 84px;
+  padding: clamp(48px, 8vh, 96px) 32px clamp(36px, 6vh, 72px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -571,38 +889,40 @@ button {
 .footer-info-grid {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 48px 40px;
+  padding: 0 48px clamp(20px, 3.5vh, 40px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 56px;
   align-items: start;
 }
 
 .footer-manifesto {
   margin: 0;
-  max-width: 390px;
-  font-size: 17px;
+  max-width: 420px;
+  font-size: 16.5px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   color: #E2E2E6;
 }
 
 .footer-cols {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 380px;
+  justify-self: end;
 }
 
 .footer-col-label {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ink-3);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .footer-col-list {
@@ -623,11 +943,6 @@ button {
 
 .footer-col-list a:hover {
   color: var(--lime);
-}
-
-.footer-col-muted {
-  color: #B4B4BC;
-  font-weight: 400;
 }
 
 .footer-wordmark-stage {
@@ -657,8 +972,8 @@ button {
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .featured-grid {
-    gap: 48px;
+  .hero-split-grid {
+    gap: 44px;
   }
 
   .footer-info-grid {
@@ -668,14 +983,61 @@ button {
 }
 
 @media (max-width: 860px) {
-  .featured-grid {
+  .site-header {
+    position: static;
+  }
+
+  .snap-screen {
+    min-height: auto;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+
+  .snap-screen-hero {
+    padding-top: 0;
+    padding-bottom: 0;
+    display: block;
+  }
+
+  .featured-section {
+    display: block;
+    padding: 28px 0 12px;
+  }
+
+  .page-dots {
+    display: none;
+  }
+
+  .notes-section {
+    display: block;
+    padding: 0 32px;
+  }
+
+  .notes-container {
+    margin: 84px auto 96px;
+  }
+
+  .footer-wrap {
+    display: block;
+    padding: 0 24px 24px;
+  }
+
+  .dark-footer {
+    display: block;
+  }
+
+  .hero-split-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
+    gap: 48px;
   }
 
   .footer-info-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+
+  .footer-cols {
+    justify-self: start;
   }
 }
 
@@ -728,30 +1090,31 @@ button {
     font-size: 13px;
   }
 
-  .filter-section {
-    padding-top: 20px;
-    padding-bottom: 24px;
-  }
-
-  .filter-pill {
-    padding: 7px 14px;
-    font-size: 13px;
-  }
-
-  .hero-feature .eyebrow {
-    margin-bottom: 20px;
-  }
-
-  .hero-icon-wrap {
+  .profile-avatar-wrap {
     width: 96px;
     height: 96px;
-    border-radius: 20px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
-  .worth-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+  .project-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .project-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+  }
+
+  .project-highlights {
+    margin-bottom: 12px;
+  }
+
+  .project-highlight-chip {
+    padding: 3px 9px;
+    font-size: 11.5px;
   }
 
   .notes-section {

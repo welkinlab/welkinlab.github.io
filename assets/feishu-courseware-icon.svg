@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fc-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#132338"/>
+      <stop offset="1" stop-color="#0D1828"/>
+    </linearGradient>
+    <linearGradient id="fc-page-r" x1="32" y1="20" x2="49" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6F1FF"/>
+      <stop offset="1" stop-color="#D5E7FF"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle matching ProjTidy visual footprint (54.5x54.5 centered in 64x64) -->
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="15" fill="url(#fc-bg)"/>
+  <rect x="5.25" y="5.25" width="53.5" height="53.5" rx="14.5" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- Minimal geometric open-book / twin courseware pages -->
+  <path d="M15.5 22.5C15.5 20.843 16.843 19.5 18.5 19.5H28.5C30.433 19.5 32 21.067 32 23V43.5C32 42.119 30.881 41 29.5 41H18.5C16.843 41 15.5 39.657 15.5 38V22.5Z" fill="#F0F7FF"/>
+  <path d="M48.5 22.5C48.5 20.843 47.157 19.5 45.5 19.5H35.5C33.567 19.5 32 21.067 32 23V43.5C32 42.119 33.119 41 34.5 41H45.5C47.157 41 48.5 39.657 48.5 38V22.5Z" fill="url(#fc-page-r)"/>
+  <!-- Subtle crisp spine seam -->
+  <line x1="32" y1="22.5" x2="32" y2="43" stroke="#132338" stroke-opacity="0.22" stroke-width="1.25"/>
+  <!-- Left page editorial lines -->
+  <rect x="19.5" y="25" width="8.5" height="2.4" rx="1.2" fill="#60A5FA"/>
+  <rect x="19.5" y="30.2" width="8.5" height="1.8" rx="0.9" fill="#132338" fill-opacity="0.28"/>
+  <rect x="19.5" y="34.4" width="6.2" height="1.8" rx="0.9" fill="#132338" fill-opacity="0.2"/>
+  <!-- Right page editorial lines -->
+  <rect x="36" y="25" width="8.5" height="2.4" rx="1.2" fill="#132338" fill-opacity="0.34"/>
+  <rect x="36" y="30.2" width="8.5" height="1.8" rx="0.9" fill="#132338" fill-opacity="0.24"/>
+  <rect x="36" y="34.4" width="6.2" height="1.8" rx="0.9" fill="#60A5FA"/>
+  <!-- Clean horizontal bookmark / accent stroke below spine -->
+  <rect x="22" y="45.8" width="20" height="2.4" rx="1.2" fill="#60A5FA"/>
+</svg>
