@@ -7,10 +7,19 @@
   --ink-3: #8A8A93;
   --rule: #DFE3E6;
   --rule-btn: #D4D6DA;
+  --rule-hover: rgba(19, 19, 20, 0.24);
   --lime: #BEFC65;
   --lime-hover: #C9FD7E;
   --dark-card: #0B0B0C;
   --font-sans: 'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Shared WelkinLab Motion Tokens */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-tactile: 200ms;
+  --dur-reveal: 540ms;
+  --stagger-step: 60ms;
 }
 
 *,
@@ -60,6 +69,97 @@ img {
 
 button {
   font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.dark-footer a:focus-visible,
+.dark-footer button:focus-visible,
+.page-dots.is-on-dark .page-dot:focus-visible {
+  outline-color: var(--lime);
+}
+
+/* --------------------------------------------------------------------------
+   Motion Primitives (Progressive Enhancement — 100% visible without JS)
+   -------------------------------------------------------------------------- */
+:where(html.js-motion) :where([data-reveal]:not(.is-settled)) {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+:where(html.js-motion) :where([data-reveal="hero"]:not(.is-settled)) {
+  transform: translateY(10px);
+  transition:
+    opacity 480ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 480ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+:where(html.js-motion) :where([data-reveal].is-revealed:not(.is-settled)) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-stagger="1"] { --reveal-delay: calc(var(--stagger-step) * 1); }
+[data-stagger="2"] { --reveal-delay: calc(var(--stagger-step) * 2); }
+[data-stagger="3"] { --reveal-delay: calc(var(--stagger-step) * 3); }
+[data-stagger="4"] { --reveal-delay: calc(var(--stagger-step) * 4); }
+[data-stagger="5"] { --reveal-delay: calc(var(--stagger-step) * 5); }
+
+.dir-arrow {
+  display: inline-block;
+  transition: transform var(--dur-tactile) var(--ease-tactile);
+}
+
+a:hover .dir-arrow,
+a:focus-visible .dir-arrow,
+button:hover .dir-arrow,
+button:focus-visible .dir-arrow {
+  transform: translate(2px, -2px);
+}
+
+@keyframes langSwapFade {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html.is-lang-swapped .site-nav,
+html.is-lang-swapped .profile-identity,
+html.is-lang-swapped .profile-bio,
+html.is-lang-swapped .profile-links,
+html.is-lang-swapped .projects-col,
+html.is-lang-swapped .notes-container,
+html.is-lang-swapped .footer-top-cta,
+html.is-lang-swapped .footer-info-grid,
+html.is-lang-swapped .footer-legal {
+  animation: langSwapFade 200ms var(--ease-out-expo);
+}
+
+@keyframes noteFilterEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.note-item.is-filter-enter {
+  animation: noteFilterEnter 260ms var(--ease-out-expo) both;
+  animation-delay: var(--filter-delay, 0ms);
 }
 
 .container {
@@ -134,7 +234,10 @@ button {
   color: var(--ink-2);
   opacity: 0;
   transform: translateX(6px);
-  transition: opacity 0.18s ease, transform 0.18s ease, color 0.2s ease;
+  transition:
+    opacity var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-tactile) var(--ease-out-expo),
+    color var(--dur-tactile) var(--ease-tactile);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -150,13 +253,18 @@ button {
   height: 6px;
   border-radius: 999px;
   background-color: rgba(19, 19, 20, 0.22);
-  transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.22s ease,
-              transform 0.18s ease;
+  transition:
+    height 260ms var(--ease-out-expo),
+    background-color var(--dur-tactile) var(--ease-tactile),
+    transform var(--dur-fast) var(--ease-tactile);
 }
 
 .page-dot:hover .page-dot-pill {
   background-color: rgba(19, 19, 20, 0.55);
+}
+
+.page-dot:active .page-dot-pill {
+  transform: scale(0.9);
 }
 
 .page-dot.is-active .page-dot-pill {
@@ -196,6 +304,17 @@ button {
   color: var(--ink);
   line-height: 1;
   flex-shrink: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-fast) var(--ease-tactile);
+}
+
+.wordmark:hover {
+  opacity: 0.72;
+}
+
+.wordmark:active {
+  transform: scale(0.985);
 }
 
 .header-right {
@@ -211,15 +330,45 @@ button {
 }
 
 .site-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
   font-size: 15px;
   font-weight: 500;
   color: var(--ink);
-  transition: opacity 0.16s ease;
+  transition:
+    opacity var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-fast) var(--ease-tactile);
   white-space: nowrap;
 }
 
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.42;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-tactile) var(--ease-out-expo);
+}
+
 .site-nav a:hover {
-  opacity: 0.58;
+  opacity: 0.78;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-nav a:active {
+  transform: scale(0.985);
 }
 
 .header-actions {
@@ -238,7 +387,10 @@ button {
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition:
+    background-color var(--dur-fast) var(--ease-tactile),
+    color var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-fast) var(--ease-tactile);
 }
 
 .lang-btn:hover {
@@ -246,10 +398,15 @@ button {
   color: var(--ink);
 }
 
+.lang-btn:active {
+  transform: scale(0.96);
+}
+
 .lime-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
   height: 40px;
   padding: 0 20px;
   border-radius: 999px;
@@ -259,12 +416,29 @@ button {
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  transition:
+    background-color var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-tactile) var(--ease-tactile),
+    box-shadow var(--dur-tactile) var(--ease-tactile);
 }
 
 .lime-pill:hover {
   background-color: var(--lime-hover);
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(19, 19, 20, 0.08);
+}
+
+.lime-pill:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 1px 4px rgba(19, 19, 20, 0.06);
+}
+
+.dark-footer .lime-pill:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.dark-footer .lime-pill:active {
+  box-shadow: none;
 }
 
 .lime-pill-lg {
@@ -309,6 +483,14 @@ button {
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 14px 32px rgba(19, 19, 20, 0.09), 0 0 0 1px rgba(19, 19, 20, 0.08);
+  transition:
+    transform var(--dur-tactile) var(--ease-tactile),
+    box-shadow var(--dur-tactile) var(--ease-tactile);
+}
+
+.profile-avatar-wrap:hover .profile-avatar {
+  transform: scale(1.02);
+  box-shadow: 0 16px 36px rgba(19, 19, 20, 0.12), 0 0 0 1px rgba(19, 19, 20, 0.15);
 }
 
 .profile-identity {
@@ -362,12 +544,18 @@ button {
   font-size: 14px;
   font-weight: 500;
   color: var(--ink);
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  transition:
+    transform var(--dur-tactile) var(--ease-tactile),
+    border-color var(--dur-tactile) var(--ease-tactile);
 }
 
 a.profile-link:hover {
   transform: translateX(3px);
-  border-bottom-color: var(--rule-btn);
+  border-bottom-color: var(--rule-hover);
+}
+
+a.profile-link:active {
+  transform: translateX(2px) scale(0.99);
 }
 
 .profile-link-left {
@@ -382,8 +570,8 @@ a.profile-link:hover {
   height: 17px;
   object-fit: contain;
   flex-shrink: 0;
-  opacity: 0.88;
-  transition: opacity 0.16s ease;
+  opacity: 0.84;
+  transition: opacity var(--dur-fast) var(--ease-tactile);
 }
 
 .profile-link-icon-wide {
@@ -405,7 +593,7 @@ a.profile-link:hover .profile-link-icon {
   font-size: 13px;
   font-weight: 400;
   color: var(--ink-3);
-  transition: color 0.16s ease;
+  transition: color var(--dur-fast) var(--ease-tactile);
 }
 
 a.profile-link:hover .profile-link-handle {
@@ -471,6 +659,14 @@ a.profile-link:hover .profile-link-handle {
   align-items: start;
   padding: clamp(18px, 2.6vh, 30px) 0;
   border-bottom: 1px solid var(--rule);
+  transition:
+    transform var(--dur-tactile) var(--ease-tactile),
+    border-color var(--dur-tactile) var(--ease-tactile);
+}
+
+.project-row:hover {
+  transform: translateY(-2px);
+  border-bottom-color: var(--rule-hover);
 }
 
 .project-icon-link {
@@ -486,11 +682,19 @@ a.profile-link:hover .profile-link-handle {
   box-shadow: none;
   overflow: visible;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform var(--dur-tactile) var(--ease-tactile);
+}
+
+.project-row:hover .project-icon {
+  transform: scale(1.03);
 }
 
 .project-icon-link:hover .project-icon {
-  transform: translateY(-2px);
+  transform: translateY(-1px) scale(1.03);
+}
+
+.project-icon-link:active .project-icon {
+  transform: scale(0.985);
 }
 
 .project-icon img {
@@ -556,7 +760,7 @@ a.profile-link:hover .profile-link-handle {
 }
 
 .project-title a {
-  transition: opacity 0.16s ease;
+  transition: opacity var(--dur-fast) var(--ease-tactile);
 }
 
 .project-title a:hover {
@@ -599,6 +803,14 @@ a.profile-link:hover .profile-link-handle {
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.005em;
+  transition:
+    border-color var(--dur-tactile) var(--ease-tactile),
+    background-color var(--dur-tactile) var(--ease-tactile);
+}
+
+.project-row:hover .project-highlight-chip {
+  border-color: rgba(19, 19, 20, 0.16);
+  background: rgba(255, 255, 255, 0.92);
 }
 
 .project-actions {
@@ -613,26 +825,66 @@ a.profile-link:hover .profile-link-handle {
 .project-action-primary {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   height: 32px;
   padding: 0 14px;
   border-radius: 999px;
   background-color: var(--lime);
   color: var(--ink);
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  transition:
+    background-color var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-tactile) var(--ease-tactile),
+    box-shadow var(--dur-tactile) var(--ease-tactile);
 }
 
 .project-action-primary:hover {
   background-color: var(--lime-hover);
   transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(19, 19, 20, 0.08);
+}
+
+.project-action-primary:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: none;
 }
 
 .project-action-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 0;
   color: var(--ink);
-  transition: opacity 0.16s ease;
+  transition:
+    opacity var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-fast) var(--ease-tactile);
+}
+
+.project-action-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.42;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-tactile) var(--ease-out-expo);
 }
 
 .project-action-link:hover {
-  opacity: 0.6;
+  opacity: 0.82;
+}
+
+.project-action-link:hover::after,
+.project-action-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.project-action-link:active {
+  transform: scale(0.985);
 }
 
 .project-row-slot {
@@ -682,6 +934,7 @@ a.profile-link:hover .profile-link-handle {
 
 .author-role {
   color: var(--ink-3);
+  transition: color var(--dur-fast) var(--ease-tactile);
 }
 
 /* --------------------------------------------------------------------------
@@ -704,12 +957,19 @@ a.profile-link:hover .profile-link-handle {
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition:
+    background-color var(--dur-fast) var(--ease-tactile),
+    color var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-fast) var(--ease-tactile);
 }
 
 .filter-pill:hover {
   background-color: var(--pill-hover);
   color: var(--ink);
+}
+
+.filter-pill:active {
+  transform: scale(0.97);
 }
 
 .filter-pill.is-active {
@@ -758,6 +1018,11 @@ a.profile-link:hover .profile-link-handle {
 
 .note-item {
   border-bottom: 1px solid var(--rule);
+  transition: border-color var(--dur-tactile) var(--ease-tactile);
+}
+
+.note-item:hover {
+  border-bottom-color: var(--rule-hover);
 }
 
 .note-link {
@@ -766,11 +1031,19 @@ a.profile-link:hover .profile-link-handle {
   justify-content: space-between;
   gap: 32px;
   padding: clamp(16px, 2.1vh, 24px) 0;
-  transition: transform 0.18s ease;
+  transition: transform var(--dur-tactile) var(--ease-tactile);
 }
 
 .note-link:hover {
-  transform: translateX(4px);
+  transform: translateX(3px);
+}
+
+.note-link:active {
+  transform: translateX(2px) scale(0.992);
+}
+
+.note-link:hover .author-role {
+  color: var(--ink);
 }
 
 .note-body {
@@ -801,6 +1074,14 @@ a.profile-link:hover .profile-link-handle {
   border-radius: 16px;
   overflow: hidden;
   flex-shrink: 0;
+  transition:
+    transform var(--dur-tactile) var(--ease-tactile),
+    box-shadow var(--dur-tactile) var(--ease-tactile);
+}
+
+.note-link:hover .note-thumb {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(19, 19, 20, 0.08);
 }
 
 .note-thumb svg {
@@ -819,6 +1100,7 @@ a.profile-link:hover .profile-link-handle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   width: 100%;
   max-width: 520px;
   height: 50px;
@@ -829,12 +1111,23 @@ a.profile-link:hover .profile-link-handle {
   font-weight: 500;
   color: var(--ink);
   background: transparent;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  transition:
+    background-color var(--dur-fast) var(--ease-tactile),
+    border-color var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-tactile) var(--ease-tactile),
+    box-shadow var(--dur-tactile) var(--ease-tactile);
 }
 
 .outline-pill-btn:hover {
   background-color: var(--pill-hover);
-  border-color: #BFC2C7;
+  border-color: #B4B7BE;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(19, 19, 20, 0.05);
+}
+
+.outline-pill-btn:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -946,11 +1239,41 @@ a.profile-link:hover .profile-link-handle {
 }
 
 .footer-col-list a {
-  transition: color 0.16s ease;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 2px;
+  transition:
+    color var(--dur-fast) var(--ease-tactile),
+    transform var(--dur-fast) var(--ease-tactile);
+}
+
+.footer-col-list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--lime);
+  opacity: 0.72;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-tactile) var(--ease-out-expo);
 }
 
 .footer-col-list a:hover {
   color: var(--lime);
+}
+
+.footer-col-list a:hover::after,
+.footer-col-list a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.footer-col-list a:active {
+  transform: scale(0.985);
 }
 
 .footer-wordmark-stage {
@@ -1171,5 +1494,51 @@ a.profile-link:hover .profile-link-handle {
   .footer-legal {
     padding: 6px 8px 2px;
     font-size: 11px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion (Disable all reveals, animations & spatial transforms)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  :where(html.js-motion) :where([data-reveal]:not(.is-settled)),
+  :where(html.js-motion) :where([data-reveal].is-revealed:not(.is-settled)) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .dir-arrow,
+  .wordmark,
+  .site-nav a,
+  .lang-btn,
+  .lime-pill,
+  .profile-avatar,
+  .profile-link,
+  .project-row,
+  .project-icon,
+  .project-action-primary,
+  .project-action-link,
+  .filter-pill,
+  .note-link,
+  .note-thumb,
+  .outline-pill-btn,
+  .footer-col-list a,
+  .page-dot-pill,
+  .page-dot-label {
+    transform: none !important;
   }
 }

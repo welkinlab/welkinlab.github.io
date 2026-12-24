@@ -1,5 +1,7 @@
 (() => {
   const LANG_KEY = 'welkinlab_lang';
+  const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let langSwapTimer = null;
 
   function getInitialLang() {
     try {
@@ -31,7 +33,23 @@
     }
   }
 
-  function applyFilter(filter) {
+  function triggerLangTransition() {
+    if (reducedMotionMQ.matches) return;
+    const root = document.documentElement;
+    if (langSwapTimer) {
+      clearTimeout(langSwapTimer);
+      langSwapTimer = null;
+    }
+    root.classList.remove('is-lang-swapped');
+    void root.offsetWidth;
+    root.classList.add('is-lang-swapped');
+    langSwapTimer = setTimeout(() => {
+      root.classList.remove('is-lang-swapped');
+      langSwapTimer = null;
+    }, 240);
+  }
+
+  function applyFilter(filter, { animate = false } = {}) {
     const pills = document.querySelectorAll('.filter-pill');
     pills.forEach((btn) => {
       const active = btn.dataset.filter === filter;
@@ -46,15 +64,163 @@
       return cats.includes(filter);
     };
 
+    const shouldAnimate = animate && !reducedMotionMQ.matches;
+    let visibleIndex = 0;
+
     noteItems.forEach((item) => {
-      item.hidden = !matches(item);
+      const show = matches(item);
+      item.hidden = !show;
+      item.classList.remove('is-filter-enter');
+      item.style.removeProperty('--filter-delay');
+
+      if (show) {
+        if (animate) {
+          item.classList.add('is-revealed', 'is-settled');
+        }
+        if (shouldAnimate) {
+          const delay = Math.min(visibleIndex * 40, 160);
+          item.style.setProperty('--filter-delay', `${delay}ms`);
+          void item.offsetWidth;
+          item.classList.add('is-filter-enter');
+          const cleanup = () => {
+            item.classList.remove('is-filter-enter');
+            item.style.removeProperty('--filter-delay');
+          };
+          item.addEventListener('animationend', cleanup, { once: true });
+          setTimeout(cleanup, delay + 340);
+        }
+        visibleIndex += 1;
+      }
     });
+  }
+
+  function initRevealMotion() {
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!revealEls.length) {
+      return { revealScreen: () => {} };
+    }
+
+    function markAllImmediate() {
+      document.documentElement.classList.remove('js-motion');
+      revealEls.forEach((el) => {
+        el.classList.add('is-revealed', 'is-settled');
+      });
+    }
+
+    if (reducedMotionMQ.matches || !('IntersectionObserver' in window)) {
+      markAllImmediate();
+      return { revealScreen: () => {} };
+    }
+
+    document.documentElement.classList.add('js-motion');
+
+    const settleTimers = new WeakMap();
+
+    function settleEl(el) {
+      if (el.classList.contains('is-settled')) return;
+      const timer = settleTimers.get(el);
+      if (timer) {
+        clearTimeout(timer);
+        settleTimers.delete(el);
+      }
+      el.classList.add('is-settled');
+    }
+
+    function revealEl(el) {
+      if (!el || el.classList.contains('is-revealed')) return;
+      el.classList.add('is-revealed');
+
+      const stagger = Number(el.dataset.stagger || 0);
+      const baseDur = el.dataset.reveal === 'hero' ? 480 : 540;
+      const totalMs = baseDur + stagger * 60 + 80;
+
+      const onEnd = (e) => {
+        if (e.target === el && e.propertyName === 'opacity') {
+          el.removeEventListener('transitionend', onEnd);
+          settleEl(el);
+        }
+      };
+      el.addEventListener('transitionend', onEnd);
+
+      const timer = setTimeout(() => {
+        el.removeEventListener('transitionend', onEnd);
+        settleEl(el);
+      }, totalMs);
+      settleTimers.set(el, timer);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            revealEl(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.06,
+        rootMargin: '0px 0px -4% 0px',
+      }
+    );
+
+    const immediateQueue = [];
+    const vh = window.innerHeight || 900;
+
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const inInitialView = rect.top < vh * 0.96;
+      const isHeroAtTop = el.dataset.reveal === 'hero' && window.scrollY < vh * 0.6;
+      if (inInitialView || isHeroAtTop) {
+        immediateQueue.push(el);
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    if (immediateQueue.length) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          immediateQueue.forEach((el) => revealEl(el));
+        });
+      });
+
+      // Failsafe so above-the-fold content never stalls even if rAF is throttled
+      setTimeout(() => {
+        immediateQueue.forEach((el) => revealEl(el));
+      }, 900);
+    }
+
+    const onReducedMotionChange = (e) => {
+      if (e.matches) {
+        observer.disconnect();
+        markAllImmediate();
+      }
+    };
+
+    if (typeof reducedMotionMQ.addEventListener === 'function') {
+      reducedMotionMQ.addEventListener('change', onReducedMotionChange);
+    } else if (typeof reducedMotionMQ.addListener === 'function') {
+      reducedMotionMQ.addListener(onReducedMotionChange);
+    }
+
+    function revealScreen(screenEl) {
+      if (!screenEl) return;
+      screenEl.querySelectorAll('[data-reveal]').forEach((el) => {
+        revealEl(el);
+        observer.unobserve(el);
+      });
+    }
+
+    return { revealScreen };
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     let currentLang = getInitialLang();
     applyLang(currentLang);
-    applyFilter('all');
+    applyFilter('all', { animate: false });
+
+    const { revealScreen } = initRevealMotion();
 
     const langBtn = document.getElementById('lang-toggle');
     if (langBtn) {
@@ -64,26 +230,26 @@
           localStorage.setItem(LANG_KEY, currentLang);
         } catch (_) {}
         applyLang(currentLang);
+        triggerLangTransition();
       });
     }
 
     document.querySelectorAll('.filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        applyFilter(btn.dataset.filter || 'all');
+        applyFilter(btn.dataset.filter || 'all', { animate: true });
       });
     });
 
-    initFullPageScroll();
+    initFullPageScroll(revealScreen);
   });
 
-  function initFullPageScroll() {
+  function initFullPageScroll(revealScreen) {
     const screens = Array.from(document.querySelectorAll('.snap-screen'));
     const dotsNav = document.querySelector('.page-dots');
     const dots = Array.from(document.querySelectorAll('.page-dot'));
     if (!screens.length) return;
 
     const desktopMQ = window.matchMedia('(min-width: 861px)');
-    const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let activeIndex = 0;
     let isAnimating = false;
@@ -109,7 +275,7 @@
       return best;
     }
 
-    function updateIndicators(index) {
+    function updateIndicators(index, { triggerReveal = true } = {}) {
       activeIndex = index;
       dots.forEach((dot, i) => {
         const isCurrent = i === index;
@@ -119,6 +285,11 @@
       if (dotsNav) {
         const activeScreen = screens[index];
         dotsNav.classList.toggle('is-on-dark', activeScreen && activeScreen.id === 'footer');
+      }
+      if (triggerReveal && typeof revealScreen === 'function') {
+        for (let i = 0; i <= index; i += 1) {
+          revealScreen(screens[i]);
+        }
       }
     }
 
@@ -324,7 +495,7 @@
         if (isAnimating || scrollTicking) return;
         scrollTicking = true;
         requestAnimationFrame(() => {
-          updateIndicators(computeActiveIndex());
+          updateIndicators(computeActiveIndex(), { triggerReveal: false });
           scrollTicking = false;
         });
       },
@@ -333,10 +504,10 @@
 
     window.addEventListener('resize', () => {
       if (!isAnimating) {
-        updateIndicators(computeActiveIndex());
+        updateIndicators(computeActiveIndex(), { triggerReveal: false });
       }
     });
 
-    updateIndicators(computeActiveIndex());
+    updateIndicators(computeActiveIndex(), { triggerReveal: false });
   }
 })();
