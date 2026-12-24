@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>welkinlab — 予成 · Product Manager &amp; Indie Developer</title>
-  <meta name="description" content="welkinlab (予成) — 产品经理 × 独立开发者，专注克制、本地优先的跨平台桌面与 AI 效率工具。代表作 ProjTidy。" />
+  <meta name="description" content="welkinlab (予成) — 产品经理 × 独立开发者，专注克制、本地优先与轻量自托管的 AI 效率工具。开源作品：ProjTidy、Feishu Courseware。" />
   <meta property="og:title" content="welkinlab — Product Manager &amp; Indie Developer" />
-  <meta property="og:description" content="Crafting crisp, local-first desktop &amp; AI productivity tools with Rust, Tauri v2 &amp; React. Creator of ProjTidy — a local basecamp for AI projects." />
+  <meta property="og:description" content="Crafting calm, local-first &amp; self-hosted AI productivity tools with Rust, Tauri v2, Next.js &amp; SQLite. Open-source works: ProjTidy &amp; Feishu Courseware." />
   <meta property="og:image" content="https://welkinlab.github.io/assets/projtidy-icon.png" />
   <meta property="og:url" content="https://welkinlab.github.io/" />
   <meta name="twitter:card" content="summary" />
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=12" />
+  <link rel="stylesheet" href="./assets/style.css?v=13" />
   <script src="./assets/app.js?v=11" defer></script>
 </head>
 <body id="top">
@@ -64,9 +64,9 @@
               </div>
 
               <p class="profile-bio"
-                 data-zh="专注克制、本地优先的 macOS 原生与 AI 效率工具。以产品经理的取舍定义问题，用独立开发者的原生工程把细节落地。"
-                 data-en="Crafting calm, local-first macOS native apps and AI productivity instruments — pairing product restraint with native engineering.">
-                专注克制、本地优先的 macOS 原生与 AI 效率工具。以产品经理的取舍定义问题，用独立开发者的原生工程把细节落地。
+                 data-zh="专注克制、本地优先与轻量自托管的 AI 效率工具。以产品经理的取舍定义问题，用独立开发者的工程把细节落地。"
+                 data-en="Crafting calm, local-first &amp; self-hosted AI productivity instruments — pairing product restraint with crisp engineering.">
+                专注克制、本地优先与轻量自托管的 AI 效率工具。以产品经理的取舍定义问题，用独立开发者的工程把细节落地。
               </p>
 
               <nav class="profile-links" aria-label="Social links">
@@ -178,7 +178,7 @@
                   <div class="project-body">
                     <div class="project-meta">
                       <span class="project-index">02</span>
-                      <span class="project-badge" data-zh="开源应用 · MIT · Next.js + SQLite" data-en="OPEN SOURCE · MIT · Next.js + SQLite">开源应用 · MIT · Next.js + SQLite</span>
+                      <span class="project-badge" data-zh="开源应用 · MIT · v0.1.0" data-en="OPEN SOURCE · MIT · v0.1.0">开源应用 · MIT · v0.1.0</span>
                     </div>
 
                     <h2 class="project-title">
@@ -190,9 +190,9 @@
                     </h2>
 
                     <p class="project-desc"
-                       data-zh="在飞书里照常写文档、保存即上线，告别导出 Markdown 与转存图床。自带试看门禁、手机号白名单登录、多设备并发控制与阅读水印，单文件 SQLite 轻量自托管。"
-                       data-en="Write in Feishu Wiki and publish live — zero Markdown export or image re-hosting. Built-in free preview gating, SMS whitelist OTP, device session limits, watermarks, and single-file SQLite.">
-                      在飞书里照常写文档、保存即上线，告别导出 Markdown 与转存图床。自带试看门禁、手机号白名单登录、多设备并发控制与阅读水印，单文件 SQLite 轻量自托管。
+                       data-zh="在飞书里照常写文档、保存即上线，告别导出 Markdown 与转存图床。自带 Lumno 极简阅读端与统一管理后台，涵盖试看门禁、手机号白名单、会员有效期、角色权限、审计日志与阅读水印，单文件 SQLite 轻量自托管。"
+                       data-en="Write in Feishu Wiki and publish live — zero Markdown export or image re-hosting. Features a Lumno editorial reader &amp; unified admin console with preview gating, SMS whitelist OTP, membership expiry, RBAC, audit logs, watermarks, and single-file SQLite.">
+                      在飞书里照常写文档、保存即上线，告别导出 Markdown 与转存图床。自带 Lumno 极简阅读端与统一管理后台，涵盖试看门禁、手机号白名单、会员有效期、角色权限、审计日志与阅读水印，单文件 SQLite 轻量自托管。
                     </p>
 
                     <div class="project-highlights" role="list" aria-label="Feishu Courseware highlights">
@@ -200,16 +200,18 @@
                             data-zh="零导出 · 飞书文档实时渲染"
                             data-en="Zero Export · Live Feishu SDK render">零导出 · 飞书文档实时渲染</span>
                       <span class="project-highlight-chip" role="listitem"
-                            data-zh="轻变现 · 试看 / 白名单 / 限设备 / 水印"
-                            data-en="Gated · Preview, OTP, limits &amp; watermark">轻变现 · 试看 / 白名单 / 限设备 / 水印</span>
+                            data-zh="Lumno 后台 · 有效期 / RBAC / 审计日志"
+                            data-en="Lumno Admin · Expiry, RBAC &amp; audit logs">Lumno 后台 · 有效期 / RBAC / 审计日志</span>
                       <span class="project-highlight-chip" role="listitem"
-                            data-zh="极简部署 · 单文件 SQLite 自托管"
-                            data-en="Self-Hosted · Single-file SQLite">极简部署 · 单文件 SQLite 自托管</span>
+                            data-zh="轻量自托管 · 单文件 SQLite · 246 项测试"
+                            data-en="Self-Hosted · Single-file SQLite · 246 tests">轻量自托管 · 单文件 SQLite · 246 项测试</span>
                     </div>
 
                     <div class="project-actions">
                       <a class="project-action-primary" href="https://github.com/welkinlab/feishu-courseware" target="_blank" rel="noopener noreferrer"
                          data-zh="查看项目 ↗" data-en="Explore Repo ↗">查看项目 ↗</a>
+                      <a class="project-action-link" href="https://github.com/welkinlab/feishu-courseware/releases/latest" target="_blank" rel="noopener noreferrer"
+                         data-zh="获取 v0.1.0 ↗" data-en="Releases v0.1.0 ↗">获取 v0.1.0 ↗</a>
                       <a class="project-action-link" href="https://github.com/welkinlab/feishu-courseware#readme" target="_blank" rel="noopener noreferrer"
                          data-zh="部署与安全指南 ↗" data-en="Docs &amp; Security ↗">部署与安全指南 ↗</a>
                     </div>
@@ -267,6 +269,43 @@
                   <path d="M29 31L20 40L29 49" stroke="#7CE0C3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M51 31L60 40L51 49" stroke="#7CE0C3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M44 26L36 54" stroke="#BEFC65" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </a>
+          </article>
+
+          <article class="note-item" data-categories="products">
+            <a class="note-link" href="https://github.com/welkinlab/feishu-courseware" target="_blank" rel="noopener noreferrer">
+              <div class="note-body">
+                <div class="eyebrow">
+                  <span class="cat-badge" data-zh="开源产品" data-en="Products">开源产品</span>
+                  <span>·</span>
+                  <span>NEXT.JS 16 &amp; SQLITE</span>
+                </div>
+                <h3 class="note-title"
+                    data-zh="Feishu Courseware v0.1.0：用单文件 SQLite 与 246 项测试把飞书知识库变成会员站"
+                    data-en="Feishu Courseware v0.1.0: Turning Feishu Wiki into a member site with SQLite &amp; 246 tests">
+                  Feishu Courseware v0.1.0：用单文件 SQLite 与 246 项测试把飞书知识库变成会员站
+                </h3>
+                <div class="author-row">
+                  <img class="author-avatar" src="./assets/avatar-wusi.jpg" alt="予成 (Yucheng)" width="26" height="26" />
+                  <span class="author-name" data-zh="予成" data-en="Yucheng">予成</span>
+                  <span class="author-role" data-zh="v0.1.0 开源发布 ↗" data-en="v0.1.0 Release ↗">v0.1.0 开源发布 ↗</span>
+                </div>
+              </div>
+              <div class="note-thumb" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="80" height="80" rx="16" fill="#131314"/>
+                  <rect x="14" y="23" width="11" height="3.5" rx="1.75" fill="#BEFC65"/>
+                  <rect x="14" y="31" width="9" height="3" rx="1.5" fill="#E6E7EB" fill-opacity="0.35"/>
+                  <rect x="14" y="38" width="11" height="3" rx="1.5" fill="#E6E7EB" fill-opacity="0.35"/>
+                  <rect x="14" y="45" width="8" height="3" rx="1.5" fill="#E6E7EB" fill-opacity="0.35"/>
+                  <rect x="31" y="14" width="35" height="52" rx="7" fill="#FFFFFF"/>
+                  <rect x="37" y="23" width="17" height="4" rx="2" fill="#131314"/>
+                  <rect x="37" y="32" width="23" height="3" rx="1.5" fill="#E6E7EB"/>
+                  <rect x="37" y="39" width="19" height="3" rx="1.5" fill="#E6E7EB"/>
+                  <rect x="37" y="46" width="14" height="3" rx="1.5" fill="#E6E7EB"/>
+                  <circle cx="57" cy="56" r="5" fill="#BEFC65" stroke="#131314" stroke-width="2"/>
                 </svg>
               </div>
             </a>
@@ -375,7 +414,7 @@
       </svg>
 
       <div class="footer-top-cta">
-        <div class="footer-eyebrow" data-zh="Local-first macOS &amp; AI tools" data-en="Local-first macOS &amp; AI tools">Local-first macOS &amp; AI tools</div>
+        <div class="footer-eyebrow" data-zh="Local-first &amp; self-hosted AI tools" data-en="Local-first &amp; self-hosted AI tools">Local-first &amp; self-hosted AI tools</div>
         <h2 class="footer-heading" data-zh="一起做点好用的小工具" data-en="Build something crisp">一起做点好用的小工具</h2>
         <a class="lime-pill lime-pill-lg" href="https://github.com/welkinlab/projtidy/discussions" target="_blank" rel="noopener noreferrer"
            data-zh="GitHub Discussions ↗" data-en="GitHub Discussions ↗">
@@ -385,9 +424,9 @@
 
       <div class="footer-info-grid">
         <p class="footer-manifesto"
-           data-zh="产品经理的克制取舍，独立开发者的原生工程实现。专注本地优先、无冗余噪音的 macOS 桌面与 AI 效率工具。"
-           data-en="Product restraint meets native engineering. Crafting local-first, noise-free macOS desktop instruments &amp; AI developer tools.">
-          产品经理的克制取舍，独立开发者的原生工程实现。专注本地优先、无冗余噪音的 macOS 桌面与 AI 效率工具。
+           data-zh="产品经理的克制取舍，独立开发者的工程落地。专注本地优先、轻量自托管、无冗余噪音的 AI 效率工具。"
+           data-en="Product restraint meets crisp engineering. Crafting local-first, self-hosted, noise-free AI productivity tools.">
+          产品经理的克制取舍，独立开发者的工程落地。专注本地优先、轻量自托管、无冗余噪音的 AI 效率工具。
         </p>
 
         <div class="footer-cols">
