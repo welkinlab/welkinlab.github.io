@@ -113,6 +113,7 @@ button:focus-visible {
 [data-stagger="4"] { --reveal-delay: calc(var(--stagger-step) * 4); }
 [data-stagger="5"] { --reveal-delay: calc(var(--stagger-step) * 5); }
 [data-stagger="6"] { --reveal-delay: calc(var(--stagger-step) * 6); }
+[data-stagger="7"] { --reveal-delay: calc(var(--stagger-step) * 7); }
 
 .dir-arrow {
   display: inline-block;
@@ -920,8 +921,8 @@ a.profile-link:hover .profile-link-handle {
 }
 
 .author-avatar {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -1008,7 +1009,7 @@ a.profile-link:hover .profile-link-handle {
    4. 中部居中单栏列表区 (#notes)
    -------------------------------------------------------------------------- */
 .notes-section {
-  padding: clamp(14px, 2vh, 32px) 32px;
+  padding: clamp(12px, 1.5vh, 26px) 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1026,7 +1027,7 @@ a.profile-link:hover .profile-link-handle {
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
-  padding-bottom: 14px;
+  padding-bottom: 9px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1057,7 +1058,7 @@ a.profile-link:hover .profile-link-handle {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  padding: clamp(10px, 1.35vh, 18px) 0;
+  padding: clamp(7px, 0.9vh, 15px) 0;
   transition: transform var(--dur-tactile) var(--ease-tactile);
 }
 
@@ -1079,7 +1080,7 @@ a.profile-link:hover .profile-link-handle {
 }
 
 .note-body .eyebrow {
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .cat-badge {
@@ -1107,10 +1108,10 @@ a.profile-link:hover .profile-link-handle {
 }
 
 .note-title {
-  margin: 0 0 10px;
-  font-size: clamp(1.18rem, 1.65vw, 1.38rem);
+  margin: 0 0 5px;
+  font-size: clamp(1.18rem, 1.52vw, 1.31rem);
   font-weight: 500;
-  line-height: 1.26;
+  line-height: 1.24;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
@@ -1138,7 +1139,7 @@ a.profile-link:hover .profile-link-handle {
 }
 
 .notes-more-wrap {
-  margin-top: clamp(12px, 1.8vh, 24px);
+  margin-top: clamp(9px, 1.1vh, 20px);
   display: flex;
   justify-content: center;
 }
@@ -1150,7 +1151,7 @@ a.profile-link:hover .profile-link-handle {
   gap: 6px;
   width: 100%;
   max-width: 520px;
-  height: 50px;
+  height: 42px;
   padding: 0 28px;
   border-radius: 999px;
   border: 1px solid var(--rule-btn);
