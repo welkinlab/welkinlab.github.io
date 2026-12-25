@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=14" />
+  <link rel="stylesheet" href="./assets/style.css?v=15" />
   <script src="./assets/app.js?v=12" defer></script>
 </head>
 <body id="top">
@@ -247,6 +247,7 @@
             <button class="filter-pill" type="button" data-filter="products" aria-pressed="false" data-zh="开源产品" data-en="Products">开源产品</button>
             <button class="filter-pill" type="button" data-filter="notes" aria-pressed="false" data-zh="产品思考" data-en="Notes">产品思考</button>
             <button class="filter-pill" type="button" data-filter="lab" aria-pressed="false" data-zh="实验室" data-en="Lab">实验室</button>
+            <button class="filter-pill" type="button" data-filter="picks" aria-pressed="false" data-zh="工具推荐" data-en="Picks">工具推荐</button>
           </div>
         </div>
 
@@ -386,9 +387,58 @@
               </div>
             </a>
           </article>
+
+          <article class="note-item" data-categories="picks" data-reveal data-stagger="5">
+            <a class="note-link" href="https://github.com/stackedlol/ascii-sharks" target="_blank" rel="noopener noreferrer">
+              <div class="note-body">
+                <div class="eyebrow">
+                  <span class="cat-badge cat-badge-pick" data-zh="工具推荐" data-en="Pick">工具推荐</span>
+                  <span>·</span>
+                  <span data-zh="外部精选 · MIT · ZERO-DEP" data-en="EXTERNAL · MIT · ZERO-DEP">外部精选 · MIT · ZERO-DEP</span>
+                </div>
+                <h3 class="note-title"
+                    data-zh="ascii-sharks：零依赖 TypeScript Canvas，在纯白纸面用 ASCII 字符游出一条鲨鱼"
+                    data-en="ascii-sharks: Zero-dep TypeScript Canvas rendering monochrome ASCII sharks on paper">
+                  ascii-sharks：零依赖 TypeScript Canvas，在纯白纸面用 ASCII 字符游出一条鲨鱼
+                </h3>
+                <div class="author-row author-row-pick">
+                  <span class="pick-author" data-zh="原作者 stackedlol" data-en="by stackedlol">原作者 stackedlol</span>
+                  <span class="pick-sep" aria-hidden="true">·</span>
+                  <span class="pick-curator" data-zh="予成推荐" data-en="Picked by Yucheng">予成推荐</span>
+                  <span class="pick-sep" aria-hidden="true">·</span>
+                  <span class="pick-fit" data-zh="适合极简站点与登录页氛围背景" data-en="Calm ambient art for minimal sites">适合极简站点与登录页氛围背景</span>
+                  <span class="dir-arrow" aria-hidden="true">↗</span>
+                </div>
+              </div>
+              <div class="note-thumb" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <clipPath id="pick-shark-clip">
+                      <path d="M70 37 C66.5 32 60 29 52 28 L43 27 C40 21.5 36 15 30.5 10 C29.5 9 28.3 9.6 28.8 11 C30.3 17 30.4 23 29.2 28.2 C26.5 27.4 24 26.4 21.5 25 C18 23 14 19.5 10 15.5 C8 13.6 6 12 5 13 C4.3 13.7 5.2 15.8 6.4 18.5 C8.6 23.5 10.8 30 12.6 37 C10.8 44 8.7 50.5 6.5 55.5 C5.4 58 4.8 59.2 5.8 59.6 C7 60.2 9.5 58.5 12.5 56.5 C15.5 54.5 19 52 23 50.8 C26.5 51.6 30 52.6 33.5 53.6 C35.5 54.2 37 54.4 38.5 54.5 C40.3 57.3 40.5 61.5 38.6 65.2 C37.9 66.5 39.3 67.2 40.4 66.2 C43.5 63.2 45.4 57.8 48 55.4 C52.5 54.4 57.5 52.4 61.8 48.6 C66 45 68.6 41 70 37 Z"/>
+                    </clipPath>
+                  </defs>
+                  <rect x="0.5" y="0.5" width="79" height="79" rx="15.5" fill="#FFFFFF" stroke="#E6E7EB"/>
+                  <g clip-path="url(#pick-shark-clip)" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" font-size="6">
+                    <text x="-3" y="12.50" fill="#52525b">@8@8%S#%@8@8%S#%@8@8%S#%</text>
+                    <text x="-3" y="18.10" fill="#18181b">%S8@#@@8%S8@#@@8%S8@#@@8</text>
+                    <text x="-3" y="23.70" fill="#18181b">#@%8@8S%#@%8@8S%#@%8@8S%</text>
+                    <text x="-3" y="29.30" fill="#18181b">8@8%S#%@8@8%S#%@8@8%S#%@</text>
+                    <text x="-3" y="34.90" fill="#18181b">S%#@%8@8S%#@%8@8S%#@%8@8</text>
+                    <text x="-3" y="40.50" fill="#52525b">%@8@8%S#%@8@8%S#%@8@8%S#</text>
+                    <text x="-3" y="46.10" fill="#18181b">@8%S#%@8@8%S#%@8@8%S#%@8</text>
+                    <text x="-3" y="51.70" fill="#18181b">%#@%8@8S%#@%8@8S%#@%8@8S</text>
+                    <text x="-3" y="57.30" fill="#52525b">@8@8%S#%@8@8%S#%@8@8%S#%</text>
+                    <text x="-3" y="62.90" fill="#a1a1aa">8%S#%@8@8%S#%@8@8%S#%@8@</text>
+                    <text x="-3" y="68.50" fill="#a1a1aa">#@%8@8S%#@%8@8S%#@%8@8S%</text>
+                  </g>
+                  <circle cx="58.8" cy="36.4" r="1.4" fill="#FFFFFF"/>
+                </svg>
+              </div>
+            </a>
+          </article>
         </div>
 
-        <div class="notes-more-wrap" data-reveal data-stagger="5">
+        <div class="notes-more-wrap" data-reveal data-stagger="6">
           <a class="outline-pill-btn" href="https://github.com/welkinlab" target="_blank" rel="noopener noreferrer">
             <span data-zh="前往 GitHub 查看全部开源动态" data-en="View all open-source activity on GitHub">前往 GitHub 查看全部开源动态</span>
             <span class="dir-arrow" aria-hidden="true">↗</span>

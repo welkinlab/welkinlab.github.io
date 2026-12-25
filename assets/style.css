@@ -112,6 +112,7 @@ button:focus-visible {
 [data-stagger="3"] { --reveal-delay: calc(var(--stagger-step) * 3); }
 [data-stagger="4"] { --reveal-delay: calc(var(--stagger-step) * 4); }
 [data-stagger="5"] { --reveal-delay: calc(var(--stagger-step) * 5); }
+[data-stagger="6"] { --reveal-delay: calc(var(--stagger-step) * 6); }
 
 .dir-arrow {
   display: inline-block;
@@ -937,6 +938,32 @@ a.profile-link:hover .profile-link-handle {
   transition: color var(--dur-fast) var(--ease-tactile);
 }
 
+.author-row-pick {
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pick-author {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pick-curator {
+  color: var(--ink-2);
+  transition: color var(--dur-fast) var(--ease-tactile);
+}
+
+.pick-fit,
+.pick-sep {
+  color: var(--ink-3);
+}
+
+.note-link:hover .pick-curator {
+  color: var(--ink);
+}
+
 /* --------------------------------------------------------------------------
    3. 分类胶囊筛选（用于第二屏 #notes 头部）
    -------------------------------------------------------------------------- */
@@ -981,7 +1008,7 @@ a.profile-link:hover .profile-link-handle {
    4. 中部居中单栏列表区 (#notes)
    -------------------------------------------------------------------------- */
 .notes-section {
-  padding: clamp(24px, 3.6vh, 48px) 32px;
+  padding: clamp(14px, 2vh, 32px) 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1030,7 +1057,7 @@ a.profile-link:hover .profile-link-handle {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  padding: clamp(16px, 2.1vh, 24px) 0;
+  padding: clamp(10px, 1.35vh, 18px) 0;
   transition: transform var(--dur-tactile) var(--ease-tactile);
 }
 
@@ -1057,6 +1084,26 @@ a.profile-link:hover .profile-link-handle {
 
 .cat-badge {
   color: var(--ink-2);
+}
+
+.cat-badge-pick {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border: 1px solid #D4D4D8;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease-tactile);
+}
+
+.note-link:hover .cat-badge-pick {
+  border-color: #B4B7BE;
 }
 
 .note-title {
@@ -1091,7 +1138,7 @@ a.profile-link:hover .profile-link-handle {
 }
 
 .notes-more-wrap {
-  margin-top: clamp(20px, 2.8vh, 32px);
+  margin-top: clamp(12px, 1.8vh, 24px);
   display: flex;
   justify-content: center;
 }
